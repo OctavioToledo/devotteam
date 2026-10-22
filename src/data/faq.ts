@@ -12,6 +12,10 @@ export const faq = [
     respuesta: 'Depende del plan y de tus productos. Escribinos y te pasamos un presupuesto cerrado, sin compromiso. Es un pago único, con opción en dos pagos.',
   },
   {
+    pregunta: '¿Hay algún costo después de la entrega?',
+    respuesta: 'No hay cuota mensual. Si tu página necesita dominio o alojamiento pagos, figuran en el presupuesto antes de empezar, con su costo y su renovación.',
+  },
+  {
     pregunta: '¿Y si quiero cambiar precios o productos?',
     respuesta: 'Lo pedís cuando haga falta y pagás solo ese cambio, con presupuesto previo.',
   },

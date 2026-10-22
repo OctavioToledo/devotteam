@@ -23,11 +23,12 @@
 - [ ] Bodega Guerrero y BurgerLand: revisar que "qué necesitaba / qué hicimos" describa bien cada caso.
 
 ## Legales
-- [ ] CUIT del titular → `src/config/site.ts` (`legal.cuit`). Mientras esté vacío, no aparece.
+- [ ] Inscribirse en ARCA (monotributo) antes de cobrar. Después: CUIT → `src/config/site.ts` (`legal.cuit`) y QR de Data Fiscal en el pie. Mientras esté vacío, no aparece.
 - [ ] Confirmar que el titular de los datos y del servicio es Octavio (`legal.titular`), o poner a quien facture.
-- [ ] Revisar con un abogado o contador: privacidad, términos (arrepentimiento, garantía, hosting y dominio) y cookies.
+- [ ] Revisar con un abogado o contador: privacidad, términos (arrepentimiento, garantía, responsabilidad) y cookies.
 - [ ] Registrar la base de datos de clientes en la AAIP (Registro Nacional de Bases de Datos).
-- [ ] Confirmar con cada cliente que está de acuerdo en que su página aparezca en Trabajos.
+- [x] Permiso de cada cliente para mostrar su página en Trabajos.
+- [x] Botón de arrepentimiento (`/arrepentimiento`). Si llega un pedido: responder dentro de las 24 h con un código de identificación.
 
 ## Más adelante
 - [x] Google Search Console: propiedad de dominio `devott.com.ar` (registro TXT en Vercel DNS).

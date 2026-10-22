@@ -1,0 +1,52 @@
+---
+import Legal from '../layouts/Legal.astro';
+import WaLink from '../components/WaLink.astro';
+import { site, contacto, mensajes } from '../config/site';
+
+const asunto = 'Botón de arrepentimiento';
+const mail = `mailto:${contacto.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensajes.arrepentimiento)}`;
+---
+
+<Legal
+  title={`Botón de arrepentimiento | ${site.name}`}
+  description="Cómo revocar la contratación de un servicio de Devott dentro de los 10 días, sin costo y sin dar motivos."
+  titulo="Botón de arrepentimiento"
+>
+  <p>
+    Si contrataste un servicio de {site.name} como consumidor, podés revocar la contratación dentro de los 10 días corridos
+    desde que la aceptaste, sin costo y sin dar motivos. Es un derecho que te da el artículo 34 de la Ley 24.240 de Defensa del
+    Consumidor y que se ejerce desde acá, como fija la Resolución 424/2020.
+  </p>
+
+  <h2>Cómo hacerlo</h2>
+  <p>
+    Mandanos el pedido por WhatsApp o por correo. El mensaje ya viene escrito: completá tu nombre, tu negocio y la fecha en que
+    contrataste. No tenés que registrarte ni dar explicaciones.
+  </p>
+  <div class="acciones">
+    <WaLink origen="arrepentimiento" mensaje={mensajes.arrepentimiento} class="btn btn--primary">Pedir por WhatsApp</WaLink>
+    <a class="btn btn--outline" href={mail}>Pedir por correo</a>
+  </div>
+
+  <h2>Qué pasa después</h2>
+  <ul>
+    <li>
+      Dentro de las 24 horas te respondemos por el mismo medio con un código que identifica tu pedido. Guardalo como
+      comprobante.
+    </li>
+    <li>Frenamos el trabajo y te devolvemos lo que hayas pagado, por el mismo medio en que pagaste.</li>
+  </ul>
+
+  <p>
+    Si tenés dudas, escribinos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a> o al
+    WhatsApp {contacto.whatsappVisible}. Más detalles en los <a href="/terminos">términos y condiciones</a>.
+  </p>
+</Legal>
+
+<style>
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

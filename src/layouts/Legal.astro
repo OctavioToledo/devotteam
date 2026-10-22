@@ -65,7 +65,7 @@ const { title, description, titulo } = Astro.props;
     list-style: disc;
   }
 
-  .legal__body :global(a) {
+  .legal__body :global(a:not(.btn)) {
     color: var(--accent-text);
     text-underline-offset: 3px;
   }

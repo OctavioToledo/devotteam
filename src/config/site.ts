@@ -33,7 +33,7 @@ export const legal = {
   // TODO: CUIT del titular. Vacío = no se muestra.
   cuit: '',
   // Fecha de la última revisión de los textos.
-  actualizado: '21 de octubre de 2026',
+  actualizado: '22 de octubre de 2026',
   // Nombre de la preferencia de cookies guardada en el navegador.
   claveCookies: 'devott-cookies',
 };
@@ -42,6 +42,8 @@ export const mensajes = {
   general: 'Hola Devott! Tengo un emprendimiento de ___ y quiero mi catálogo online.',
   plan: (plan: string) => `Hola Devott! Me interesa el plan ${plan}, ¿me pasan info y valor?`,
   modelo: (modelo: string) => `Hola Devott! Me gustó el modelo ${modelo} para mi negocio.`,
+  arrepentimiento:
+    'Hola Devott! Quiero revocar la contratación (botón de arrepentimiento). Nombre: ___. Negocio: ___. Fecha en que contraté: ___.',
   proyecto: (proyecto: string) => `Hola Devott! Vi el trabajo de ${proyecto} y quiero algo parecido para mi negocio.`,
 };
 
