@@ -1,0 +1,87 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site, contacto, legal } from '../config/site';
+---
+
+<Legal
+  title={`Política de cookies | ${site.name}`}
+  description="Qué cookies y datos guarda en tu navegador el sitio de Devott, para qué sirven y cómo aceptarlas o rechazarlas."
+  titulo="Política de cookies"
+>
+  <p>
+    Las cookies son pequeños archivos que un sitio guarda en tu navegador. Este sitio usa muy pocas, y las únicas opcionales
+    son las de Google Analytics: solo se activan si las aceptás.
+  </p>
+
+  <h2>Qué guardamos en tu navegador</h2>
+  <div class="tabla">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Para qué sirve</th>
+          <th scope="col">Duración</th>
+          <th scope="col">Tipo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>devott-tema</code></td>
+          <td>Recordar si elegiste el tema claro u oscuro.</td>
+          <td>Hasta que la borres</td>
+          <td>Necesaria (almacenamiento local)</td>
+        </tr>
+        <tr>
+          <td><code>{legal.claveCookies}</code></td>
+          <td>Recordar si aceptaste o rechazaste las cookies.</td>
+          <td>Hasta que la borres</td>
+          <td>Necesaria (almacenamiento local)</td>
+        </tr>
+        <tr>
+          <td><code>_ga</code></td>
+          <td>Google Analytics: distinguir visitantes para contar visitas.</td>
+          <td>2 años</td>
+          <td>Analítica, opcional</td>
+        </tr>
+        <tr>
+          <td><code>_ga_&lt;ID&gt;</code></td>
+          <td>Google Analytics: mantener los datos de la sesión.</td>
+          <td>2 años</td>
+          <td>Analítica, opcional</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    También usamos Vercel Analytics para contar visitas y clics. No usa cookies ni guarda datos que te identifiquen, así que
+    funciona aunque rechaces las cookies.
+  </p>
+
+  <h2>Si rechazás las cookies</h2>
+  <p>
+    La página funciona igual. Google Analytics no guarda cookies en tu navegador y solo recibe avisos anónimos de visita, sin
+    un identificador tuyo.
+  </p>
+
+  <h2>Cómo cambiar tu elección</h2>
+  <p>Podés cambiarla cuando quieras desde este botón o desde “Configurar cookies”, al pie de cada página.</p>
+  <button type="button" class="btn btn--outline" data-cookies-abrir>Configurar cookies</button>
+  <p>
+    También podés borrar las cookies desde la configuración de tu navegador. Para saber cómo usa los datos Google, mirá su
+    <a href="https://policies.google.com/technologies/partner-sites?hl=es-419" target="_blank" rel="noopener"
+      >explicación sobre los sitios que usan sus servicios</a
+    >.
+  </p>
+
+  <h2>Enlaces a WhatsApp y a otros sitios</h2>
+  <p>
+    Los botones de WhatsApp y los enlaces a demos llevan a otros servicios, que tienen sus propias políticas de cookies y de
+    privacidad.
+  </p>
+
+  <h2>Consultas</h2>
+  <p>
+    Si tenés dudas, escribinos a <a href={`mailto:${contacto.email}`}>{contacto.email}</a>. Para saber cómo tratamos tus datos,
+    mirá la <a href="/privacidad">política de privacidad</a>.
+  </p>
+</Legal>

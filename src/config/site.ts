@@ -26,6 +26,18 @@ export const contacto = {
   googleBusiness: 'https://share.google/9mthU92HavHlGijLw',
 };
 
+// Datos de las páginas legales (privacidad, términos, cookies).
+export const legal = {
+  // Responsable de los datos y prestador del servicio (Ley 25.326 y Ley 24.240).
+  titular: 'Octavio Toledo',
+  // TODO: CUIT del titular. Vacío = no se muestra.
+  cuit: '',
+  // Fecha de la última revisión de los textos.
+  actualizado: '21 de octubre de 2026',
+  // Nombre de la preferencia de cookies guardada en el navegador.
+  claveCookies: 'devott-cookies',
+};
+
 export const mensajes = {
   general: 'Hola Devott! Tengo un emprendimiento de ___ y quiero mi catálogo online.',
   plan: (plan: string) => `Hola Devott! Me interesa el plan ${plan}, ¿me pasan info y valor?`,

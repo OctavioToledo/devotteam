@@ -1,0 +1,121 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site, contacto, legal } from '../config/site';
+
+const mail = `mailto:${contacto.email}`;
+---
+
+<Legal
+  title={`Términos y condiciones | ${site.name}`}
+  description="Condiciones para usar el sitio de Devott y para contratar una página web: presupuesto, pagos, plazos, garantía y propiedad."
+  titulo="Términos y condiciones"
+>
+  <p>
+    Estos términos regulan el uso de este sitio y la contratación de los servicios de {site.name}. Al usar el sitio o
+    contratarnos, los aceptás. Si algo no te queda claro, escribinos antes de empezar.
+  </p>
+
+  <h2>Quiénes somos</h2>
+  <p>
+    {site.name} ({site.firma}) es el nombre con el que {legal.titular}{legal.cuit && `, CUIT ${legal.cuit},`} presta servicios de
+    diseño y desarrollo de páginas web desde {site.ciudad}, {site.pais}. Contacto: <a href={mail}>{contacto.email}</a> o WhatsApp
+    {contacto.whatsappVisible}.
+  </p>
+
+  <h2>Qué es este sitio</h2>
+  <p>
+    El sitio muestra nuestros servicios, planes y trabajos. La información es orientativa: no es una oferta cerrada. El
+    servicio se contrata recién cuando aceptás un presupuesto por escrito.
+  </p>
+
+  <h2>Presupuesto y contratación</h2>
+  <ul>
+    <li>
+      Cada trabajo tiene un presupuesto cerrado y por escrito, con el valor final, lo que incluye y el plazo estimado. Lo que
+      no figura en el presupuesto se cotiza aparte.
+    </li>
+    <li>El presupuesto indica hasta cuándo es válido.</li>
+    <li>El pago es único, sin cuota mensual. Se puede hacer en dos partes: una seña para empezar y el resto al entregar.</li>
+  </ul>
+
+  <h2>Plazos y material</h2>
+  <p>
+    Los plazos de cada plan corren en días hábiles desde que recibimos el material completo (logo, fotos, textos y lista de
+    productos) y la seña. Si el material llega incompleto o tarde, el plazo se corre en la misma medida.
+  </p>
+
+  <h2>Tu contenido</h2>
+  <ul>
+    <li>
+      Sos responsable del material que nos mandás: tiene que ser tuyo o tenés que tener permiso para usarlo (fotos, logos,
+      marcas y textos).
+    </li>
+    <li>
+      También sos responsable de tu negocio: los productos, precios, stock, pedidos, entregas y la atención a tus clientes, y
+      de cumplir las normas que se apliquen a tu rubro.
+    </li>
+    <li>No hacemos páginas para actividades ilegales o engañosas.</li>
+  </ul>
+
+  <h2>Revisión y entrega</h2>
+  <p>
+    Antes de publicar, ves la página funcionando y hacemos una ronda de ajustes sin cargo. Los cambios que van más allá de lo
+    presupuestado se cotizan aparte.
+  </p>
+
+  <h2>Garantía</h2>
+  <p>
+    Durante los 30 días posteriores a la entrega corregimos sin cargo cualquier falla de funcionamiento. La garantía cubre
+    errores de la página, no cambios de contenido o de diseño, ni problemas causados por modificaciones de terceros o por
+    servicios externos.
+  </p>
+
+  <h2>Propiedad</h2>
+  <p>
+    Cuando completás el pago, la página y su contenido pasan a ser tuyos, y el dominio queda a tu nombre. Las herramientas y
+    librerías de código abierto que usamos mantienen sus propias licencias. Podemos mostrar tu página como ejemplo de nuestro
+    trabajo; si no querés, avisanos y la sacamos.
+  </p>
+
+  <h2>Servicios de terceros</h2>
+  <p>
+    Las páginas funcionan sobre servicios de otras empresas, como el alojamiento, el registro del dominio y WhatsApp. Su
+    funcionamiento, sus condiciones y sus costos dependen de esos proveedores. Antes de empezar te contamos cuáles usa tu
+    página y si alguno tiene costo o renovación a tu cargo.
+  </p>
+
+  <h2>Cambios después de la entrega</h2>
+  <p>No hay cuota mensual. Los cambios que pidas después se cotizan aparte, con presupuesto previo.</p>
+
+  <h2>Derecho de arrepentimiento</h2>
+  <p>
+    Si contratás como consumidor, podés revocar la contratación dentro de los 10 días corridos desde que la aceptaste, sin
+    costo y sin dar motivos, como prevé el artículo 34 de la Ley 24.240 de Defensa del Consumidor. Para hacerlo, escribinos a
+    <a href={mail}>{contacto.email}</a> o por WhatsApp y te devolvemos lo que hayas pagado.
+  </p>
+
+  <h2>Uso del sitio</h2>
+  <p>
+    Los textos, el diseño y el logo de este sitio son de {site.name}: no los copies sin permiso. Las marcas de los trabajos
+    que mostramos son de cada cliente. Las demos y los enlaces a sitios de terceros se rigen por las condiciones de cada uno.
+  </p>
+
+  <h2>Responsabilidad</h2>
+  <p>
+    Hacemos todo lo posible para que el sitio y las páginas que entregamos funcionen bien, pero no podemos garantizar que
+    nunca haya cortes o errores de servicios externos. En la medida en que la ley lo permite, no respondemos por ventas
+    perdidas ni por daños indirectos. Nada de esto limita los derechos que te da la Ley de Defensa del Consumidor.
+  </p>
+
+  <h2>Cambios en estos términos</h2>
+  <p>
+    Podemos actualizar estos términos. La versión vigente es la publicada en esta página. Un trabajo ya presupuestado se rige
+    por los términos del momento en que lo aceptaste.
+  </p>
+
+  <h2>Ley aplicable</h2>
+  <p>
+    Estos términos se rigen por las leyes de la República Argentina. Ante cualquier conflicto intervienen los tribunales
+    ordinarios de {site.ciudad}, salvo que seas consumidor: en ese caso podés elegir los tribunales de tu domicilio.
+  </p>
+</Legal>

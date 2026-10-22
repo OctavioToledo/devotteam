@@ -22,6 +22,13 @@
 - [ ] Verto's, "Qué necesitaba": está redactado de forma genérica; confirmarlo con el cliente.
 - [ ] Bodega Guerrero y BurgerLand: revisar que "qué necesitaba / qué hicimos" describa bien cada caso.
 
+## Legales
+- [ ] CUIT del titular → `src/config/site.ts` (`legal.cuit`). Mientras esté vacío, no aparece.
+- [ ] Confirmar que el titular de los datos y del servicio es Octavio (`legal.titular`), o poner a quien facture.
+- [ ] Revisar con un abogado o contador: privacidad, términos (arrepentimiento, garantía, hosting y dominio) y cookies.
+- [ ] Registrar la base de datos de clientes en la AAIP (Registro Nacional de Bases de Datos).
+- [ ] Confirmar con cada cliente que está de acuerdo en que su página aparezca en Trabajos.
+
 ## Más adelante
 - [x] Google Search Console: propiedad de dominio `devott.com.ar` (registro TXT en Vercel DNS).
 - [x] Perfil de Google Business creado.

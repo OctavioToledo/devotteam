@@ -21,6 +21,13 @@ const ig = instagramLink();
       ) : null}
     </ul>
 
+    <ul class="footer__list" aria-label="Legales">
+      <li><a href="/privacidad">Política de privacidad</a></li>
+      <li><a href="/terminos">Términos y condiciones</a></li>
+      <li><a href="/cookies">Política de cookies</a></li>
+      <li><button type="button" class="footer__btn" data-cookies-abrir>Configurar cookies</button></li>
+    </ul>
+
     <p class="footer__copy mono">© 2026 {site.name}</p>
   </div>
 </footer>
@@ -64,7 +71,16 @@ const ig = instagramLink();
     text-decoration: none;
   }
 
-  .footer__list a:hover {
+  .footer__btn {
+    padding: 8px 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .footer__list a:hover,
+  .footer__btn:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -80,6 +96,7 @@ const ig = instagramLink();
     }
 
     .footer__copy {
+      grid-column: 1 / -1;
       justify-self: end;
     }
   }

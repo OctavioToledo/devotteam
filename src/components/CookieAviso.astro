@@ -1,0 +1,121 @@
+---
+// Aviso de cookies de Google Analytics. Aparece hasta que el visitante elige; se reabre desde el pie ("Configurar cookies").
+import { legal } from '../config/site';
+---
+
+<section class="cookies" data-cookies data-clave={legal.claveCookies} aria-labelledby="cookies-titulo" hidden>
+  <div class="cookies__box">
+    <h2 id="cookies-titulo" class="mono cookies__title">Cookies</h2>
+    <p>
+      Usamos cookies de Google Analytics para saber cuántas personas visitan la página y mejorarla. Son opcionales: si las
+      rechazás, la página funciona igual. <a href="/cookies">Más información</a>
+    </p>
+    <div class="cookies__actions">
+      <button type="button" class="btn btn--primary" data-cookies-aceptar>Aceptar</button>
+      <button type="button" class="btn btn--outline" data-cookies-rechazar>Rechazar</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cookies {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+
+  .cookies[hidden] {
+    display: none;
+  }
+
+  .cookies__box {
+    display: grid;
+    gap: 14px;
+    max-width: 440px;
+    padding: 20px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    font-size: 0.9375rem;
+    pointer-events: auto;
+  }
+
+  .cookies__title {
+    font-size: 0.8125rem;
+    color: var(--accent-text);
+  }
+
+  .cookies a {
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+
+  .cookies__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cookies .btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 768px) {
+    .cookies {
+      padding: 0 24px 24px;
+    }
+  }
+</style>
+
+<script>
+  const aviso = document.querySelector<HTMLElement>('[data-cookies]')!;
+  const clave = aviso.dataset.clave!;
+  const gtag = (window as any).gtag as ((...args: unknown[]) => void) | undefined;
+
+  const leer = () => {
+    try {
+      return localStorage.getItem(clave);
+    } catch {
+      return null;
+    }
+  };
+
+  // Borra las cookies _ga y _ga_* que ya hubiera dejado Google Analytics.
+  const borrarCookiesGa = () => {
+    const dominio = location.hostname.replace(/^www\./, '');
+    for (const c of document.cookie.split(';')) {
+      const nombre = c.split('=')[0].trim();
+      if (!nombre.startsWith('_ga')) continue;
+      for (const d of ['', `; domain=${dominio}`, `; domain=.${dominio}`]) {
+        document.cookie = `${nombre}=; Max-Age=0; path=/${d}`;
+      }
+    }
+  };
+
+  const elegir = (aceptadas: boolean) => {
+    try {
+      localStorage.setItem(clave, aceptadas ? 'aceptadas' : 'rechazadas');
+    } catch {}
+    gtag?.('consent', 'update', { analytics_storage: aceptadas ? 'granted' : 'denied' });
+    if (!aceptadas) borrarCookiesGa();
+    aviso.hidden = true;
+  };
+
+  aviso.querySelector('[data-cookies-aceptar]')!.addEventListener('click', () => elegir(true));
+  aviso.querySelector('[data-cookies-rechazar]')!.addEventListener('click', () => elegir(false));
+
+  // Botones "Configurar cookies" del pie y de la política de cookies.
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-cookies-abrir]')) return;
+    aviso.hidden = false;
+    aviso.querySelector<HTMLElement>('[data-cookies-aceptar]')!.focus();
+  });
+
+  if (!leer()) aviso.hidden = false;
+</script>

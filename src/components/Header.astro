@@ -3,18 +3,26 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
 
+interface Props {
+  // Fuera del inicio no hay hero: el header es sólido y los links vuelven a las secciones del inicio.
+  solido?: boolean;
+}
+
+const { solido = false } = Astro.props;
+const base = solido ? '/' : '';
+
 const links = [
-  { href: '#trabajos', label: 'Trabajos' },
-  { href: '#servicio', label: 'Servicio' },
-  { href: '#como-trabajamos', label: 'Cómo trabajamos' },
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#preguntas', label: 'Preguntas' },
+  { href: `${base}#trabajos`, label: 'Trabajos' },
+  { href: `${base}#servicio`, label: 'Servicio' },
+  { href: `${base}#como-trabajamos`, label: 'Cómo trabajamos' },
+  { href: `${base}#nosotros`, label: 'Nosotros' },
+  { href: `${base}#preguntas`, label: 'Preguntas' },
 ];
 ---
 
-<header class="header" data-header>
+<header class:list={['header', { 'is-solid': solido }]} data-header>
   <div class="header__bar container">
-    <a href="#inicio" class="header__logo" aria-label="Devott, ir al inicio">
+    <a href={`${base}#inicio`} class="header__logo" aria-label="Devott, ir al inicio">
       <Logo />
     </a>
 
