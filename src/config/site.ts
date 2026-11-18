@@ -26,6 +26,13 @@ export const contacto = {
   googleBusiness: 'https://share.google/9mthU92HavHlGijLw',
 };
 
+// Contacto de Bianca, para el servicio de redes y contenido. Solo lo usa la sección Redes.
+export const contactoBianca = {
+  whatsapp: '5492634361693',
+  whatsappVisible: '2634 361693',
+  instagram: 'bian.toledd',
+};
+
 // Datos de las páginas legales (privacidad, términos, cookies).
 export const legal = {
   // Responsable de los datos y prestador del servicio (Ley 25.326 y Ley 24.240).
@@ -47,8 +54,17 @@ export const mensajes = {
   proyecto: (proyecto: string) => `Hola Devott! Vi el trabajo de ${proyecto} y quiero algo parecido para mi negocio.`,
 };
 
-export const waLink = (texto: string = mensajes.general) =>
-  `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(texto)}`;
+// Mensajes al WhatsApp de Bianca (sección Redes).
+export const mensajesRedes = {
+  general: 'Hola Bianca! Me interesa el servicio de redes, ¿me pasás info?',
+  plan: (plan: string) => `Hola Bianca! Me interesa el plan ${plan} de redes, ¿me pasás info y valor?`,
+};
+
+// `numero` es el de Devott salvo que se indique otro (p. ej. contactoBianca.whatsapp).
+export const waLink = (texto: string = mensajes.general, numero: string = contacto.whatsapp) =>
+  `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
 export const instagramLink = () =>
   contacto.instagram ? `https://instagram.com/${contacto.instagram}` : '';
+
+export const instagramBiancaLink = () => `https://instagram.com/${contactoBianca.instagram}`;

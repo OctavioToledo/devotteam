@@ -1,0 +1,221 @@
+---
+// Redes y contenido: servicio de Bianca. Todos los WhatsApp de esta sección van a su número.
+import { redes } from '../data/redes';
+import { contactoBianca, mensajesRedes, instagramBiancaLink } from '../config/site';
+import Icon from './Icon.astro';
+import WaLink from './WaLink.astro';
+---
+
+<section class="section" id="redes" aria-labelledby="redes-titulo">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">{redes.etiqueta}</p>
+      <h2 id="redes-titulo" class="display reveal">{redes.titulo}</h2>
+      <p class="lead reveal">{redes.bajada}</p>
+    </div>
+
+    <ul class="servicios">
+      {redes.servicios.map((s, i) => (
+        <li class:list={['servicio', 'reveal', i === 0 && 'servicio--inverse']}>
+          <span class="mono servicio__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="panel-title">{s.titulo}</h3>
+          <p>{s.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="mono redes__sub reveal">{redes.planesTitulo}</h3>
+    <ul class="planes">
+      {redes.planes.map((p) => (
+        <li class:list={['plan', 'plan--redes', 'reveal', p.destacado && 'plan--destacado']}>
+          {p.destacado && <span class="mono plan__badge">{redes.badgeDestacado}</span>}
+          <h4 class="plan__name">{p.nombre}</h4>
+          <p class="plan__resumen">{p.resumen}</p>
+          <ul class="plan__list">
+            {p.incluye.map((x) => (
+              <li><Icon name="check" size={18} />{x}</li>
+            ))}
+          </ul>
+          {p.aclaracion && <p class="plan__aclaracion">{p.aclaracion}</p>}
+          <WaLink
+            origen={p.origen}
+            detalle={p.nombre}
+            numero={contactoBianca.whatsapp}
+            mensaje={mensajesRedes.plan(p.nombre)}
+            class:list={['btn', p.destacado ? 'btn--light' : 'btn--primary']}
+          >
+            Consultá el valor
+          </WaLink>
+        </li>
+      ))}
+    </ul>
+    <p class="planes__nota reveal">{redes.nota}</p>
+
+    <div class="redes__pie">
+      <div class="reveal">
+        <h3 class="mono redes__sub">{redes.funcionaTitulo}</h3>
+        <ol class="funciona">
+          {redes.funciona.map((f, i) => (
+            <li>
+              <span class="mono funciona__n">{String(i + 1).padStart(2, '0')}</span>
+              <p>{f}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="redes__cierre reveal">
+        <WaLink origen="redes-general" numero={contactoBianca.whatsapp} mensaje={mensajesRedes.general}>
+          {redes.cierre.boton}
+        </WaLink>
+        <a class="link-mono redes__ig" href={instagramBiancaLink()} target="_blank" rel="noopener">
+          <Icon name="instagram" size={18} />@{contactoBianca.instagram}
+        </a>
+        <p class="mono redes__tel">WhatsApp {contactoBianca.whatsappVisible}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lead {
+    margin-top: 4px;
+  }
+
+  .servicios {
+    display: grid;
+    gap: 16px;
+  }
+
+  .servicio {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .servicio p {
+    color: var(--muted);
+  }
+
+  .servicio__n {
+    font-size: 0.8125rem;
+    color: var(--accent-text);
+  }
+
+  .servicio--inverse {
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
+    border-color: var(--surface-inverse);
+  }
+
+  .servicio--inverse p,
+  .servicio--inverse .servicio__n {
+    color: color-mix(in srgb, var(--text-inverse) 72%, transparent);
+  }
+
+  .redes__sub {
+    margin: clamp(48px, 7vw, 72px) 0 20px;
+    font-size: 0.8125rem;
+    color: var(--accent-text);
+  }
+
+  /* Los planes de redes no tienen fila de plazo: columna flexible con el botón al pie. */
+  .plan--redes {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan--redes .plan__badge {
+    align-self: flex-start;
+  }
+
+  .plan--redes .plan__list {
+    flex: 1;
+  }
+
+  .plan__aclaracion {
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .redes__pie {
+    display: grid;
+    gap: 40px;
+  }
+
+  .funciona {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    padding: 0;
+  }
+
+  .funciona li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .funciona li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .funciona__n {
+    padding-top: 3px;
+    font-size: 0.8125rem;
+    color: var(--accent-text);
+  }
+
+  .redes__cierre {
+    display: grid;
+    justify-items: start;
+    align-content: end;
+    gap: 16px;
+  }
+
+  .redes__cierre :global(.btn) {
+    width: 100%;
+  }
+
+  .redes__ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-transform: none;
+  }
+
+  .redes__tel {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .servicios {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .redes__cierre :global(.btn) {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .servicio {
+      padding: 28px 24px;
+    }
+
+    .redes__pie {
+      grid-template-columns: 3fr 2fr;
+      gap: 64px;
+      align-items: end;
+    }
+  }
+</style>

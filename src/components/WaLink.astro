@@ -6,17 +6,19 @@ import Icon from './Icon.astro';
 interface Props {
   origen: string;
   mensaje?: string;
+  // Número wa.me. Por defecto, el de Devott.
+  numero?: string;
   detalle?: string;
   class?: string;
   icono?: boolean;
   'aria-label'?: string;
 }
 
-const { origen, mensaje, detalle, class: className = 'btn btn--primary', icono = true, ...rest } = Astro.props;
+const { origen, mensaje, numero, detalle, class: className = 'btn btn--primary', icono = true, ...rest } = Astro.props;
 ---
 
 <a
-  href={waLink(mensaje)}
+  href={waLink(mensaje, numero)}
   class={className}
   target="_blank"
   rel="noopener"

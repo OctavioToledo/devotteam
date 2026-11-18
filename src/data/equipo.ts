@@ -20,8 +20,8 @@ export const equipo: Integrante[] = [
   },
   {
     nombre: 'Bianca Toledo',
-    area: 'Gestión y ventas',
-    rol: 'Gestión comercial, administración y auditorías',
+    area: 'Gestión, ventas, redes y contenido',
+    rol: 'Gestión comercial, administración, redes sociales y creación de contenido',
     bio: 'Licenciada en Gestión Ambiental, con experiencia en ventas, administración, auditorías y optimización de procesos. Te asesora y acompaña tu proyecto.',
   },
 ];

@@ -8,6 +8,7 @@ import CookieAviso from '../components/CookieAviso.astro';
 import { hero, planes } from '../data/contenido';
 import { faq } from '../data/faq';
 import { equipo } from '../data/equipo';
+import { redes } from '../data/redes';
 
 interface Props {
   title?: string;
@@ -75,7 +76,7 @@ const jsonLd = !esInicio ? { '@context': 'https://schema.org', '@graph': [pagina
       ],
       founder: { '@type': 'Person', name: equipo[0].nombre, url: contacto.perfilTecnico },
       employee: equipo.map((p) => ({ '@type': 'Person', name: p.nombre, jobTitle: p.rol, description: p.bio })),
-      knowsAbout: ['Desarrollo web', 'Catálogos online', 'Pedidos por WhatsApp', 'Páginas web para emprendedores'],
+      knowsAbout: ['Desarrollo web', 'Catálogos online', 'Pedidos por WhatsApp', 'Páginas web para emprendedores', 'Gestión de redes sociales', 'Creación de contenido para Instagram'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Planes de páginas web',
@@ -101,6 +102,31 @@ const jsonLd = !esInicio ? { '@context': 'https://schema.org', '@graph': [pagina
       publisher: { '@id': id('organizacion') },
     },
     paginaLd,
+    {
+      '@type': 'Service',
+      '@id': id('redes'),
+      name: 'Gestión de redes sociales y creación de contenido',
+      serviceType: 'Gestión de redes sociales',
+      description: redes.bajada,
+      provider: { '@id': id('organizacion') },
+      areaServed: [
+        { '@type': 'City', name: site.ciudad },
+        { '@type': 'State', name: site.provincia },
+      ],
+      url: id('redes'),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Planes mensuales de redes y contenido',
+        itemListElement: redes.planes.map((pl) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: `Redes y contenido plan ${pl.nombre}`,
+            description: `${pl.resumen}. ${pl.incluye.join('. ')}.`,
+          },
+        })),
+      },
+    },
     {
       '@type': 'FAQPage',
       '@id': id('preguntas'),

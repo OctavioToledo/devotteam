@@ -31,4 +31,8 @@ export const faq = [
     pregunta: '¿Cuánto tarda?',
     respuesta: 'Entre 3 y 7 días hábiles según el plan, desde que recibimos el material completo.',
   },
+  {
+    pregunta: '¿También manejan redes sociales?',
+    respuesta: 'Sí. Bianca crea el contenido de tu negocio y, si querés, también maneja tu Instagram. Los planes son mensuales; mirá la sección Redes y contenido.',
+  },
 ];
