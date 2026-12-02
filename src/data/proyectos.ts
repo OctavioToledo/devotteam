@@ -17,8 +17,9 @@ import gtDesktop from '../assets/proyectos/gerardo-tello-desktop.png';
 export type Proyecto = {
   nombre: string;
   rubro: string;
-  // 'publicado' = demo en vivo; 'modelo' = demo con datos de ejemplo; 'en-desarrollo' = sin demo todavía.
-  estado: 'publicado' | 'modelo' | 'en-desarrollo';
+  // 'en-linea' = negocio funcionando en su propio dominio; 'publicado' = demo en vivo;
+  // 'modelo' = demo con datos de ejemplo; 'en-desarrollo' = sin demo todavía.
+  estado: 'en-linea' | 'publicado' | 'modelo' | 'en-desarrollo';
   necesidad: string;
   solucion: string;
   funciones: string[];
@@ -33,11 +34,11 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "Verto's",
     rubro: 'Gastronomía · Panchos a la masa',
-    estado: 'publicado',
+    estado: 'en-linea',
     necesidad: 'Un menú claro desde el celular, para que el cliente pida sin preguntar precio por precio.', // TODO: confirmar con el cliente
     solucion: 'Menú con categorías, carrito con total y pedido que llega armado al WhatsApp del local, con aviso de abierto o cerrado.',
     funciones: ['Menú por categorías', 'Carrito', 'Pedido por WhatsApp', 'Horarios'],
-    demo: 'https://vertos.vercel.app',
+    demo: 'https://vertos.com.ar',
     capturas: { mobile: vertosMobile, desktop: vertosDesktop },
     enTrabajos: true,
   },
@@ -99,6 +100,7 @@ export const proyectos: Proyecto[] = [
 ];
 
 export const estadoEtiqueta: Record<Proyecto['estado'], string> = {
+  'en-linea': 'Sitio en línea',
   publicado: 'Demo en vivo',
   modelo: 'Modelo con datos de ejemplo',
   'en-desarrollo': 'En desarrollo',

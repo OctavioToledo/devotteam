@@ -62,7 +62,7 @@ const lista = proyectos.filter((p) => p.enTrabajos);
             <div class="trabajo__cta">
               {p.demo ? (
                 <a href={p.demo} target="_blank" rel="noopener" class="btn btn--primary" data-demo={p.nombre}>
-                  Ver demo en vivo <Icon name="externo" />
+                  {p.estado === 'en-linea' ? 'Visitar el sitio' : 'Ver demo en vivo'} <Icon name="externo" />
                   <span class="sr-only">(se abre en una pestaña nueva)</span>
                 </a>
               ) : p.estado === 'en-desarrollo' ? (

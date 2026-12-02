@@ -14,7 +14,7 @@
 - [ ] Capturas del marketplace de vehículos cuando haya una versión para mostrar.
 
 ## Links de demo
-- [x] Verto's: https://vertos.vercel.app
+- [x] Verto's: https://vertos.com.ar (sitio en línea, dominio propio)
 - [x] BurgerLand: https://burguer-land.octatoledo7.workers.dev
 - [x] Bodega Guerrero: https://bodega-guerrero.octatoledo7.workers.dev
 
@@ -34,6 +34,6 @@
 - [x] Google Search Console: propiedad de dominio `devott.com.ar` (registro TXT en Vercel DNS).
 - [x] Perfil de Google Business creado.
 - [x] Link del perfil de Google Business en los datos estructurados (`contacto.googleBusiness`).
-- [ ] Testimonios reales (el bloque está listo y desactivado).
+- [ ] Testimonios reales con foto y números de antes y después (cinta en movimiento). Pedidos a 3+ clientes de redes el 2026-12-02; armar cuando respondan.
 - [ ] Video de presentación (el espacio está listo y oculto).
 - [ ] Reemplazar `public/og.png` si se hace una pieza con fotos reales (1200 × 630).
