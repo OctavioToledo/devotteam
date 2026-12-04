@@ -8,3 +8,4 @@ dist/
 raw-shots/
 # Material comercial interno (incluye precios): no se publica en el repo
 docs/*.pdf
+.playwright-mcp/

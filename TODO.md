@@ -30,6 +30,15 @@
 - [x] Permiso de cada cliente para mostrar su página en Trabajos.
 - [x] Botón de arrepentimiento (`/arrepentimiento`). Si llega un pedido: responder dentro de las 24 h con un código de identificación.
 
+## Cambio de foco (diciembre 2026)
+- [ ] Confirmar si el diagnóstico se comunica como sin costo → `site.diagnosticoSinCosto`.
+- [ ] Respuesta de "¿Trabajan fuera de Mendoza?" → `src/data/faq-home.ts`.
+- [ ] Política de privacidad: dice "Esta página no tiene formularios" y no nombra a Google Forms; ahora /diagnostico enlaza un formulario. Revisar con un profesional.
+- [ ] Términos: describen solo "diseño y desarrollo de páginas web"; no cubren procesos, equipos ni sistemas. Revisar con un profesional.
+- [ ] Profesionales aliados (con consentimiento por escrito y matrícula si corresponde) → `src/data/profesionales.ts`.
+- [ ] Otros casos con permiso del cliente → `src/data/casos.ts`.
+- [ ] Resultado medido de Verto's, con fecha, cuando exista.
+
 ## Más adelante
 - [x] Google Search Console: propiedad de dominio `devott.com.ar` (registro TXT en Vercel DNS).
 - [x] Perfil de Google Business creado.

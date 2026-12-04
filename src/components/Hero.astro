@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
-import { hero } from '../data/contenido';
+import { hero } from '../data/paginas-web';
+import { mensajes } from '../config/site';
 import { proyectos, estadoEtiqueta } from '../data/proyectos';
 import WaLink from './WaLink.astro';
 import Icon from './Icon.astro';
@@ -23,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <p class="hero__lead">{hero.bajada}</p>
       <div class="hero__actions">
         <a href="#trabajos" class="btn btn--light">Probá una demo <Icon name="flecha" /></a>
-        <WaLink origen="hero" class="btn btn--ghost-light">Hablemos por WhatsApp</WaLink>
+        <WaLink origen="hero" mensaje={mensajes.paginasWeb} class="btn btn--ghost-light">Hablemos por WhatsApp</WaLink>
       </div>
       <dl class="hero__data">
         {hero.datos.map((d) => (

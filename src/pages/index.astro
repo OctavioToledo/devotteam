@@ -1,39 +1,47 @@
 ---
+// Inicio: Devott como socio de crecimiento. El contenido de catálogos está en /paginas-web.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Problema from '../components/Problema.astro';
-import ComoFunciona from '../components/ComoFunciona.astro';
-import Trabajos from '../components/Trabajos.astro';
-import Modelos from '../components/Modelos.astro';
-import Incluye from '../components/Incluye.astro';
-import Planes from '../components/Planes.astro';
-import Proceso from '../components/Proceso.astro';
-import Redes from '../components/Redes.astro';
+import HeroHome from '../components/HeroHome.astro';
+import QueHacemos from '../components/QueHacemos.astro';
+import Metodo from '../components/Metodo.astro';
+import Servicios from '../components/Servicios.astro';
+import ComoTrabajamos from '../components/ComoTrabajamos.astro';
+import Casos from '../components/Casos.astro';
+import Ejemplos from '../components/Ejemplos.astro';
 import Nosotros from '../components/Nosotros.astro';
 import Testimonios from '../components/Testimonios.astro';
 import Faq from '../components/Faq.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import Footer from '../components/Footer.astro';
 import WaFlotante from '../components/WaFlotante.astro';
+import { cierreHome, preguntasHome } from '../data/home';
+import { faqHomePublicadas } from '../data/faq-home';
+import { faqPage } from '../lib/ld';
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const ld = [faqPage(url, faqHomePublicadas)];
 ---
 
-<Base>
-  <Header />
+<Base ld={ld} anclasViejas>
+  <Header cta="diagnostico" />
   <main id="contenido">
-    <Hero />
-    <Problema />
-    <ComoFunciona />
-    <Trabajos />
-    <Modelos />
-    <Incluye />
-    <Planes />
-    <Proceso />
-    <Redes />
+    <HeroHome />
+    <QueHacemos />
+    <Metodo />
+    <Servicios />
+    <ComoTrabajamos />
+    <Casos />
+    <Ejemplos />
     <Nosotros />
     <Testimonios />
-    <Faq />
-    <CtaFinal />
+    <Faq items={faqHomePublicadas} etiqueta={preguntasHome.etiqueta} titulo={preguntasHome.titulo} />
+    <CtaFinal
+      etiqueta={cierreHome.etiqueta}
+      titulo={cierreHome.titulo}
+      boton={cierreHome.botonWhatsapp}
+      botonDiagnostico={cierreHome.botonDiagnostico}
+    />
   </main>
   <Footer />
   <WaFlotante />

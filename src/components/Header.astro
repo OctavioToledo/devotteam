@@ -2,35 +2,43 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
+import DiagLink from './DiagLink.astro';
+import { mensajes, mensajesRedes, contactoBianca } from '../config/site';
+import { casosPublicados } from '../data/casos';
 
 interface Props {
-  // Fuera del inicio no hay hero: el header es sólido y los links vuelven a las secciones del inicio.
+  // Fuera de las páginas con hero oscuro (legales) el header es sólido desde el principio.
   solido?: boolean;
+  // Botón principal: diagnóstico (inicio, /diagnostico y legales), WhatsApp de catálogo (/paginas-web) o Bianca (/redes).
+  cta?: 'diagnostico' | 'paginas-web' | 'redes';
+  // "Preguntas" va a las preguntas de la página si tiene propias; si no, a las del inicio.
+  preguntas?: string;
 }
 
-const { solido = false } = Astro.props;
-const base = solido ? '/' : '';
+const { solido = false, cta = 'diagnostico', preguntas = '/#preguntas' } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const links = [
-  { href: `${base}#trabajos`, label: 'Trabajos' },
-  { href: `${base}#servicio`, label: 'Servicio' },
-  { href: `${base}#planes`, label: 'Planes' },
-  { href: `${base}#redes`, label: 'Redes' },
-  { href: `${base}#como-trabajamos`, label: 'Cómo trabajamos' },
-  { href: `${base}#nosotros`, label: 'Nosotros' },
-  { href: `${base}#preguntas`, label: 'Preguntas' },
+  { href: '/#metodo', label: 'Método' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/paginas-web', label: 'Páginas web' },
+  { href: '/redes', label: 'Redes' },
+  ...(casosPublicados.length > 0 ? [{ href: '/#casos', label: 'Casos' }] : []),
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: preguntas, label: 'Preguntas' },
 ];
+const actual = (href: string) => (href === ruta ? 'page' : undefined);
 ---
 
 <header class:list={['header', { 'is-solid': solido }]} data-header>
   <div class="header__bar container">
-    <a href={`${base}#inicio`} class="header__logo" aria-label="Devott, ir al inicio">
+    <a href="/" class="header__logo" aria-label="Devott, ir al inicio">
       <Logo />
     </a>
 
     <nav class="header__nav" aria-label="Principal">
       <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-current={actual(l.href)}>{l.label}</a></li>)}
       </ul>
     </nav>
 
@@ -39,7 +47,23 @@ const links = [
         <Icon name="luna" class="theme-icon theme-icon--moon" />
         <Icon name="sol" class="theme-icon theme-icon--sun" />
       </button>
-      <WaLink origen="header" class="btn btn--header header__cta">Escribinos</WaLink>
+      {cta === 'diagnostico' && (
+        <DiagLink origen="header" class="btn btn--header header__cta" flecha={false}>Pedí tu diagnóstico</DiagLink>
+      )}
+      {cta === 'paginas-web' && (
+        <WaLink origen="header" mensaje={mensajes.paginasWeb} class="btn btn--header header__cta">Escribinos</WaLink>
+      )}
+      {cta === 'redes' && (
+        <WaLink
+          origen="redes"
+          detalle="header"
+          numero={contactoBianca.whatsapp}
+          mensaje={mensajesRedes.general}
+          class="btn btn--header header__cta"
+        >
+          Escribile a Bianca
+        </WaLink>
+      )}
       <button
         type="button"
         class="icon-btn header__burger"
@@ -57,10 +81,28 @@ const links = [
   <div class="menu-mobile" id="menu-mobile" hidden data-menu>
     <nav aria-label="Principal (celular)">
       <ul>
-        {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-current={actual(l.href)} data-menu-link>{l.label}</a></li>)}
       </ul>
     </nav>
-    <WaLink origen="menu-mobile" class="btn btn--primary menu-mobile__cta">Escribinos por WhatsApp</WaLink>
+    {cta === 'diagnostico' && (
+      <DiagLink origen="menu-mobile" class="btn btn--primary menu-mobile__cta">Pedí tu diagnóstico</DiagLink>
+    )}
+    {cta === 'paginas-web' && (
+      <WaLink origen="menu-mobile" mensaje={mensajes.paginasWeb} class="btn btn--primary menu-mobile__cta">
+        Escribinos por WhatsApp
+      </WaLink>
+    )}
+    {cta === 'redes' && (
+      <WaLink
+        origen="redes"
+        detalle="menu-mobile"
+        numero={contactoBianca.whatsapp}
+        mensaje={mensajesRedes.general}
+        class="btn btn--primary menu-mobile__cta"
+      >
+        Escribile a Bianca
+      </WaLink>
+    )}
   </div>
 </header>
 
@@ -124,6 +166,13 @@ const links = [
     opacity: 0.86;
   }
 
+  .header__nav a[aria-current='page'] {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+
   .header__nav a:hover {
     opacity: 1;
     text-decoration: underline;
@@ -176,7 +225,7 @@ const links = [
     background: var(--btn-bg-hover);
   }
 
-  .header__cta {
+  .header__actions :global(.header__cta) {
     display: none;
   }
 
@@ -234,6 +283,10 @@ const links = [
     border-bottom: 1px solid var(--rule);
   }
 
+  .menu-mobile a[aria-current='page']:not(.btn) {
+    color: var(--accent-text);
+  }
+
   .menu-mobile a:not(.btn) {
     display: block;
     padding: 18px 0;
@@ -250,12 +303,12 @@ const links = [
   }
 
   @media (min-width: 560px) {
-    .header__cta {
+    .header__actions :global(.header__cta) {
       display: inline-flex;
     }
   }
 
-  @media (min-width: 1080px) {
+  @media (min-width: 1200px) {
     .header__nav {
       display: block;
     }
@@ -309,7 +362,7 @@ const links = [
       toggle.focus();
     }
   });
-  matchMedia('(min-width: 1080px)').addEventListener('change', (e) => e.matches && setMenu(false));
+  matchMedia('(min-width: 1200px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
   // Tema claro / oscuro
   const themeBtn = header.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;

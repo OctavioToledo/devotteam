@@ -33,6 +33,6 @@ export const faq = [
   },
   {
     pregunta: '¿También manejan redes sociales?',
-    respuesta: 'Sí. Bianca crea el contenido de tu negocio y, si querés, también maneja tu Instagram. Los planes son mensuales; mirá la sección Redes y contenido.',
+    respuesta: 'Sí. Bianca crea el contenido de tu negocio y, si querés, también maneja tu Instagram. Los planes son mensuales; mirá la página Redes y contenido.',
   },
 ];

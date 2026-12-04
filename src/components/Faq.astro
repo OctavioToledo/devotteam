@@ -1,17 +1,32 @@
 ---
-import { faq } from '../data/faq';
+import { faq as faqPaginas } from '../data/faq';
 import Icon from './Icon.astro';
+
+type Item = { pregunta: string; respuesta: string; link?: { href: string; texto: string } };
+
+interface Props {
+  // Por defecto, las preguntas de /paginas-web.
+  items?: Item[];
+  etiqueta?: string;
+  titulo?: string;
+}
+
+const {
+  items = faqPaginas as Item[],
+  etiqueta = 'Preguntas frecuentes',
+  titulo = 'Lo que nos preguntan antes de empezar.',
+} = Astro.props;
 ---
 
 <section class="section section--alt" id="preguntas" aria-labelledby="faq-titulo">
   <div class="container faq">
     <div class="section-head">
-      <p class="eyebrow reveal">Preguntas frecuentes</p>
-      <h2 id="faq-titulo" class="display reveal">Lo que nos preguntan antes de empezar.</h2>
+      <p class="eyebrow reveal">{etiqueta}</p>
+      <h2 id="faq-titulo" class="display reveal">{titulo}</h2>
     </div>
 
     <div class="acordeon reveal" data-accordion>
-      {faq.map((f, i) => (
+      {items.map((f, i) => (
         <div class="q">
           <h3>
             <button
@@ -27,6 +42,7 @@ import Icon from './Icon.astro';
           </h3>
           <div class="q__panel" id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} hidden="until-found">
             <p>{f.respuesta}</p>
+            {f.link && <a class="link-mono q__link" href={f.link.href}>{f.link.texto}</a>}
           </div>
         </div>
       ))}
@@ -74,6 +90,12 @@ import Icon from './Icon.astro';
 
   .q__btn[aria-expanded='true'] :global(.q__icon) {
     transform: rotate(45deg);
+  }
+
+  .q__link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent-text);
   }
 
   .q__panel {

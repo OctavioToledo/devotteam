@@ -3,13 +3,18 @@
 export const site = {
   name: 'Devott',
   firma: 'Devott Team',
-  bajada: 'Desarrollo web a medida',
+  bajada: 'Crecimiento para negocios y empresas',
   ciudad: 'Mendoza',
   provincia: 'Mendoza',
   pais: 'Argentina',
-  title: 'Páginas web para emprendedores en Mendoza | Devott',
+  // Inicio
+  title: 'Devott · Hacemos crecer negocios en Mendoza',
   description:
-    'Catálogo online con carrito y pedidos que llegan armados a tu WhatsApp. Páginas a medida para emprendedores de Mendoza: sin comisiones, sin cuota mensual.',
+    'Diagnóstico, implementación y medición para negocios y empresas de Mendoza: ventas, atención, procesos, equipos y sistemas. Primera charla sin costo.',
+  // Formulario del diagnóstico. Solo se enlaza desde /diagnostico.
+  diagnosticoUrl: 'https://forms.gle/VADrKrrNxzHmq4qWA',
+  // En true, /diagnostico dice que el diagnóstico es sin costo. Activarlo solo cuando Octavio lo confirme.
+  diagnosticoSinCosto: false,
   // Google Search Console, método "Etiqueta HTML": solo el valor de content="…". Vacío = no se agrega.
   googleVerification: '',
 };
@@ -45,8 +50,31 @@ export const legal = {
   claveCookies: 'devott-cookies',
 };
 
+// Título y descripción de /paginas-web: son los que tenía el inicio, para no perder el posicionamiento.
+export const seoPaginasWeb = {
+  title: 'Páginas web para emprendedores en Mendoza | Devott',
+  description:
+    'Catálogo online con carrito y pedidos que llegan armados a tu WhatsApp. Páginas a medida para emprendedores de Mendoza: sin comisiones, sin cuota mensual.',
+};
+
+export const seoRedes = {
+  title: 'Redes y contenido para negocios en Mendoza | Devott',
+  description:
+    'Creación de contenido y manejo de Instagram para negocios de Mendoza, con visitas al local para generar contenido real. Planes mensuales.',
+};
+
+export const seoDiagnostico = {
+  title: 'Diagnóstico de crecimiento para tu negocio | Devott',
+  description:
+    'Un formulario corto y una charla para encontrar la mayor oportunidad de crecimiento de tu negocio, con tres acciones para los próximos 30 días y qué vamos a medir.',
+};
+
 export const mensajes = {
-  general: 'Hola Devott! Tengo un emprendimiento de ___ y quiero mi catálogo online.',
+  general: 'Hola Devott! Tengo un negocio de ___ y quiero hacerlo crecer. ¿Hablamos?',
+  // Mensaje general de /paginas-web (el que tenía el inicio).
+  paginasWeb: 'Hola Devott! Tengo un emprendimiento de ___ y quiero mi catálogo online.',
+  servicio: (servicio: string) => `Hola Devott! Me interesa ${servicio}. ¿Me cuentan cómo trabajan?`,
+  diagnostico: 'Hola Devott! Quiero el diagnóstico de mi negocio.',
   plan: (plan: string) => `Hola Devott! Me interesa el plan ${plan}, ¿me pasan info y valor?`,
   modelo: (modelo: string) => `Hola Devott! Me gustó el modelo ${modelo} para mi negocio.`,
   arrepentimiento:

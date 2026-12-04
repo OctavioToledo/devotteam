@@ -1,0 +1,98 @@
+---
+// Encabezado oscuro y compacto de las páginas internas (/redes, /diagnostico). Lleva el único h1 de la página.
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  bajada?: string;
+  // Línea destacada debajo del título (ej. el lema de Redes).
+  destacado?: string;
+}
+
+const { etiqueta, titulo, bajada, destacado } = Astro.props;
+---
+
+<section class="phero field-dark" id="inicio" data-hero aria-labelledby="phero-titulo">
+  <span class="plus plus--a" aria-hidden="true">+</span>
+  <span class="plus plus--b" aria-hidden="true">+</span>
+  <div class="container">
+    <div class="phero__inner">
+    <h1 id="phero-titulo" class="phero__h1">
+      <span class="eyebrow phero__eyebrow">{etiqueta}</span><span class="sr-only">: </span>
+      <span class="phero__title">{titulo}</span>
+    </h1>
+    {destacado && <p class="phero__destacado">{destacado}</p>}
+    {bajada && <p class="phero__lead">{bajada}</p>}
+    {Astro.slots.has('default') && (
+      <div class="phero__slot">
+        <slot />
+      </div>
+    )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .phero {
+    padding-top: calc(var(--header-h) + 48px);
+    padding-bottom: clamp(56px, 8vw, 96px);
+    overflow: hidden;
+  }
+
+  .plus {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+  }
+
+  .plus--a { top: calc(var(--header-h) + 16px); right: 8%; }
+  .plus--b { bottom: 24px; left: 6%; }
+
+  .phero__inner {
+    display: grid;
+    gap: 20px;
+    max-width: 880px;
+  }
+
+  .phero__h1 {
+    display: grid;
+    justify-items: start;
+    font-weight: inherit;
+  }
+
+  .phero__eyebrow {
+    color: #c4f0ff;
+  }
+
+  .phero__title {
+    display: block;
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-hero);
+    line-height: 1.02;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  .phero__destacado {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-style: italic;
+    line-height: 1.2;
+    color: #c4f0ff;
+  }
+
+  .phero__lead {
+    max-width: 58ch;
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .phero__slot {
+    margin-top: 12px;
+  }
+</style>

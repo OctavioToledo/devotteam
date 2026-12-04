@@ -131,12 +131,6 @@ export const despues = {
   ],
 };
 
-export const nosotros = {
-  etiqueta: 'Nosotros',
-  titulo: 'Somos Octavio y Bianca.',
-  bajada: 'Hermanos, emprendedores y mendocinos. Uno programa, la otra gestiona: hablás directo con quienes hacen tu página.',
-};
-
 export const ctaFinal = {
   etiqueta: 'Próximo paso',
   titulo: 'Contanos qué vendés y armamos tu página.',

@@ -1,0 +1,301 @@
+---
+// Hero del inicio. La visual es el método de cinco etapas, como consola: sin números ni gráficos ficticios.
+import { heroHome } from '../data/home';
+import { metodo } from '../data/metodo';
+import DiagLink from './DiagLink.astro';
+import WaLink from './WaLink.astro';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="hero field-dark" id="inicio" data-hero aria-labelledby="hero-titulo">
+  <span class="plus plus--a" aria-hidden="true">+</span>
+  <span class="plus plus--b" aria-hidden="true">+</span>
+  <span class="plus plus--c" aria-hidden="true">+</span>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 id="hero-titulo" class="hero__h1">
+        <span class="eyebrow hero__eyebrow">{heroHome.etiqueta}</span><span class="sr-only">: </span>
+        <span class="hero__title">{heroHome.titulo}</span>
+      </h1>
+      <p class="hero__lead">{heroHome.bajada}</p>
+      <ul class="hero__id">
+        {heroHome.identificacion.map((q) => <li>{q}</li>)}
+      </ul>
+      <div class="hero__actions">
+        <DiagLink origen="hero" class="btn btn--light">{heroHome.botonDiagnostico}</DiagLink>
+        <WaLink origen="hero" class="btn btn--ghost-light">{heroHome.botonWhatsapp}</WaLink>
+      </div>
+      <dl class="hero__data">
+        {heroHome.pilares.map((d) => (
+          <div>
+            <dt>{d.titulo}</dt>
+            <dd>{d.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <figure class="console" aria-labelledby="console-titulo">
+      <figcaption class="console__bar">
+        <span class="mono" id="console-titulo">{heroHome.consola}</span>
+        <span class="mono console__n" aria-hidden="true">{pad(metodo.etapas.length)} etapas</span>
+      </figcaption>
+      <ol class="console__list">
+        {metodo.etapas.map((e, i) => (
+          <li class="etapa">
+            <span class="mono etapa__n" aria-hidden="true">{pad(i + 1)}</span>
+            <span class="etapa__body">
+              <span class="mono etapa__nombre">{e.nombre}</span>
+              <span class="etapa__pregunta">{e.pregunta}</span>
+            </span>
+            <span class="etapa__marca" aria-hidden="true">+</span>
+          </li>
+        ))}
+      </ol>
+      <p class="console__pie">{metodo.cierre}</p>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + 40px);
+    padding-bottom: 56px;
+    overflow: hidden;
+  }
+
+  .plus {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+  }
+
+  .plus--a { top: calc(var(--header-h) + 16px); right: 8%; }
+  .plus--b { top: 44%; left: 4%; display: none; }
+  .plus--c { bottom: 24px; right: 30%; }
+
+  .hero__inner {
+    display: grid;
+    gap: 48px;
+  }
+
+  .hero__eyebrow {
+    color: #c4f0ff;
+  }
+
+  .hero__h1 {
+    display: grid;
+    justify-items: start;
+    font-weight: inherit;
+  }
+
+  .hero__title {
+    display: block;
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-hero);
+    line-height: 1.02;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  .hero__lead {
+    margin-top: 20px;
+    max-width: 54ch;
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .hero__id {
+    display: grid;
+    gap: 6px;
+    margin-top: 24px;
+    padding-left: 16px;
+    border-left: 2px solid #c4f0ff;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.25;
+  }
+
+  .hero__actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .hero__data {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .hero__data > div {
+    padding: 16px 10px 0 0;
+    min-width: 0;
+  }
+
+  .hero__data > div + div {
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .hero__data dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.1875rem, 0.95rem + 1vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  /* En celulares chicos, una fila por pilar: el nombre a la izquierda, la frase a la derecha. */
+  @media (max-width: 479px) {
+    .hero__data {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__data > div,
+    .hero__data > div + div {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      border-left: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero__data dd {
+      margin-top: 0;
+    }
+  }
+
+  .hero__data dd {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Consola del método */
+  .console {
+    border: 1px solid rgba(196, 240, 255, 0.45);
+    border-radius: var(--radius);
+    background: rgba(9, 35, 79, 0.6);
+    min-width: 0;
+  }
+
+  .console__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(196, 240, 255, 0.3);
+    font-size: 0.8125rem;
+    color: #c4f0ff;
+  }
+
+  .console__n {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .console__list {
+    background-color: #384ce3;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 32px 32px;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .etapa {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(7, 26, 60, 0.82);
+    border: 1px solid rgba(196, 240, 255, 0.35);
+    border-radius: var(--radius);
+  }
+
+  .etapa__n {
+    font-size: 0.8125rem;
+    color: #c4f0ff;
+  }
+
+  .etapa__body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .etapa__nombre {
+    font-size: 0.8125rem;
+    color: #ffffff;
+  }
+
+  .etapa__pregunta {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .etapa__marca {
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    line-height: 1;
+    color: rgba(196, 240, 255, 0.7);
+  }
+
+  .console__pie {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(196, 240, 255, 0.3);
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  @media (min-width: 560px) {
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .hero {
+      padding-top: calc(var(--header-h) + 72px);
+      padding-bottom: 96px;
+    }
+
+    .plus--b {
+      display: block;
+    }
+
+    .hero__inner {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 56px;
+    }
+
+    .console__list {
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .etapa {
+      padding: 14px 18px;
+    }
+  }
+</style>

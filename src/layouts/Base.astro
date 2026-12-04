@@ -3,30 +3,40 @@ import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-import { site, contacto, legal, instagramLink, waLink } from '../config/site';
+import { site, legal } from '../config/site';
 import CookieAviso from '../components/CookieAviso.astro';
-import { hero, planes } from '../data/contenido';
-import { faq } from '../data/faq';
-import { equipo } from '../data/equipo';
-import { redes } from '../data/redes';
+import { organizacion, sitioWeb, idInicio } from '../lib/ld';
 
 interface Props {
   title?: string;
   description?: string;
+  // Título para compartir (WhatsApp, redes). Por defecto, el title.
+  ogTitle?: string;
+  // Imagen para compartir, ruta en public/. Por defecto, la del inicio.
+  ogImage?: string;
+  ogAlt?: string;
+  // Nodos extra de schema.org para esta página (servicio, preguntas…). Los null se ignoran.
+  ld?: (Record<string, unknown> | null)[];
+  // Solo el inicio: redirige las anclas viejas (#planes, #redes…) a sus páginas nuevas.
+  anclasViejas?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const {
+  title = site.title,
+  description = site.description,
+  ogTitle = title,
+  ogImage: ogImagePath = '/og.png',
+  ogAlt = 'Devott: hacemos crecer negocios. Diagnóstico, implementación y medición.',
+  ld = [],
+  anclasViejas = false,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const esInicio = Astro.url.pathname === '/';
-const ogTitle = esInicio ? 'Devott · Tu catálogo online, con pedidos directo a tu WhatsApp' : title;
-const ogImage = new URL('/og.png', Astro.site);
-const home = new URL('/', Astro.site).href;
-const id = (frag: string) => `${home}#${frag}`;
+const ogImage = new URL(ogImagePath, Astro.site);
 // Google Search Console: site.googleVerification, o la variable PUBLIC_GOOGLE_SITE_VERIFICATION en Vercel.
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || site.googleVerification;
 
-// Datos estructurados para Google: empresa, sitio, página, servicios y preguntas frecuentes. Sin precios.
-// En las páginas internas solo va la página, enlazada al sitio y a la empresa del inicio.
+// Datos estructurados: en el inicio, empresa + sitio + página; en las demás, la página enlazada a la empresa del inicio.
 const paginaLd = {
   '@type': 'WebPage',
   '@id': `${canonical.href}#pagina`,
@@ -34,109 +44,29 @@ const paginaLd = {
   name: title,
   description,
   inLanguage: 'es-AR',
-  isPartOf: { '@id': id('sitio') },
-  about: { '@id': id('organizacion') },
-  ...(esInicio ? { primaryImageOfPage: ogImage.href } : {}),
+  isPartOf: { '@id': idInicio(Astro.site!, 'sitio') },
+  about: { '@id': idInicio(Astro.site!, 'organizacion') },
+  primaryImageOfPage: ogImage.href,
 };
 
-const jsonLd = !esInicio ? { '@context': 'https://schema.org', '@graph': [paginaLd] } : {
+const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': ['Organization', 'ProfessionalService'],
-      '@id': id('organizacion'),
-      name: site.name,
-      alternateName: site.firma,
-      description: site.description,
-      slogan: hero.titulo,
-      url: home,
-      logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', Astro.site).href, width: 180, height: 180 },
-      image: ogImage.href,
-      email: contacto.email,
-      telephone: `+${contacto.whatsapp}`,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer service',
-        telephone: `+${contacto.whatsapp}`,
-        email: contacto.email,
-        url: waLink(),
-        availableLanguage: 'es',
-        areaServed: 'AR',
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: site.ciudad,
-        addressRegion: site.provincia,
-        addressCountry: 'AR',
-      },
-      areaServed: [
-        { '@type': 'City', name: site.ciudad },
-        { '@type': 'State', name: site.provincia },
-        { '@type': 'Country', name: site.pais },
-      ],
-      founder: { '@type': 'Person', name: equipo[0].nombre, url: contacto.perfilTecnico },
-      employee: equipo.map((p) => ({ '@type': 'Person', name: p.nombre, jobTitle: p.rol, description: p.bio })),
-      knowsAbout: ['Desarrollo web', 'Catálogos online', 'Pedidos por WhatsApp', 'Páginas web para emprendedores', 'Gestión de redes sociales', 'Creación de contenido para Instagram'],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Planes de páginas web',
-        itemListElement: planes.items.map((pl) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: `Página web plan ${pl.nombre}`,
-            description: `${pl.resumen} ${pl.incluye.join('. ')}.`,
-            serviceType: 'Diseño y desarrollo de páginas web',
-            provider: { '@id': id('organizacion') },
-          },
-        })),
-      },
-      sameAs: [contacto.googleBusiness, contacto.perfilTecnico, instagramLink()].filter(Boolean),
-    },
-    {
-      '@type': 'WebSite',
-      '@id': id('sitio'),
-      url: home,
-      name: site.name,
-      inLanguage: 'es-AR',
-      publisher: { '@id': id('organizacion') },
-    },
+    ...(esInicio ? [organizacion(Astro.site!, ogImage.href), sitioWeb(Astro.site!)] : []),
     paginaLd,
-    {
-      '@type': 'Service',
-      '@id': id('redes'),
-      name: 'Gestión de redes sociales y creación de contenido',
-      serviceType: 'Gestión de redes sociales',
-      description: redes.bajada,
-      provider: { '@id': id('organizacion') },
-      areaServed: [
-        { '@type': 'City', name: site.ciudad },
-        { '@type': 'State', name: site.provincia },
-      ],
-      url: id('redes'),
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Planes mensuales de redes y contenido',
-        itemListElement: redes.planes.map((pl) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: `Redes y contenido plan ${pl.nombre}`,
-            description: `${pl.resumen}. ${pl.incluye.join('. ')}.`,
-          },
-        })),
-      },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': id('preguntas'),
-      mainEntity: faq.map((f) => ({
-        '@type': 'Question',
-        name: f.pregunta,
-        acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
-      })),
-    },
+    ...ld.filter(Boolean),
   ],
+};
+
+// Anclas del inicio viejo (one-page de catálogos) → secciones con el mismo id en /paginas-web; #redes → /redes.
+const redirecciones: Record<string, string> = {
+  planes: '/paginas-web#planes',
+  modelos: '/paginas-web#modelos',
+  incluye: '/paginas-web#incluye',
+  trabajos: '/paginas-web#trabajos',
+  despues: '/paginas-web#despues',
+  servicio: '/paginas-web#servicio',
+  redes: '/redes',
 };
 ---
 
@@ -145,6 +75,13 @@ const jsonLd = !esInicio ? { '@context': 'https://schema.org', '@graph': [pagina
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Anclas viejas: antes de la analítica, para no contar la visita dos veces. -->
+    {anclasViejas && (
+      <script is:inline define:vars={{ redirecciones }}>
+        var destino = redirecciones[location.hash.slice(1)];
+        if (destino) location.replace(destino);
+      </script>
+    )}
     <!-- Google tag (gtag.js), con modo de consentimiento: sin cookies hasta que el visitante las acepta. -->
     <script is:inline define:vars={{ clave: legal.claveCookies }}>
       window.dataLayer = window.dataLayer || [];
@@ -189,7 +126,7 @@ const jsonLd = !esInicio ? { '@context': 'https://schema.org', '@graph': [pagina
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Devott: páginas web para emprendedores, con pedidos por WhatsApp" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />

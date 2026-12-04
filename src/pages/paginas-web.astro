@@ -1,0 +1,62 @@
+---
+// Páginas web con catálogo: todo el contenido que tenía el inicio antes del cambio de foco.
+// Conserva el título y la descripción de SEO, y los ids de sección (las anclas viejas del inicio redirigen acá).
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Problema from '../components/Problema.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Trabajos from '../components/Trabajos.astro';
+import Modelos from '../components/Modelos.astro';
+import Incluye from '../components/Incluye.astro';
+import Planes from '../components/Planes.astro';
+import Proceso from '../components/Proceso.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import { seoPaginasWeb, mensajes } from '../config/site';
+import { hero, planes } from '../data/paginas-web';
+import { faq } from '../data/faq';
+import { servicio, faqPage } from '../lib/ld';
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const ld = [
+  servicio(Astro.site!, url, {
+    name: 'Páginas web con catálogo y pedidos por WhatsApp',
+    serviceType: 'Diseño y desarrollo de páginas web',
+    description: hero.bajada,
+    catalogo: 'Planes de páginas web',
+    ofertas: planes.items.map((pl) => ({
+      name: `Página web plan ${pl.nombre}`,
+      description: `${pl.resumen} ${pl.incluye.join('. ')}.`,
+    })),
+  }),
+  faqPage(url, faq),
+];
+---
+
+<Base
+  title={seoPaginasWeb.title}
+  description={seoPaginasWeb.description}
+  ogTitle="Devott · Tu catálogo online, con pedidos directo a tu WhatsApp"
+  ogImage="/og-paginas-web.png"
+  ogAlt="Devott: páginas web para emprendedores, con pedidos por WhatsApp"
+  ld={ld}
+>
+  <Header cta="paginas-web" preguntas="#preguntas" />
+  <main id="contenido">
+    <Hero />
+    <Problema />
+    <ComoFunciona />
+    <Trabajos />
+    <Modelos />
+    <Incluye />
+    <Planes />
+    <Proceso />
+    <Faq />
+    <CtaFinal mensaje={mensajes.paginasWeb} />
+  </main>
+  <Footer mensaje={mensajes.paginasWeb} />
+  <WaFlotante mensaje={mensajes.paginasWeb} />
+</Base>

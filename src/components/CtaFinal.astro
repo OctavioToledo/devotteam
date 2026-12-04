@@ -1,9 +1,27 @@
 ---
-import { ctaFinal } from '../data/contenido';
+import { ctaFinal } from '../data/paginas-web';
 import { contacto, instagramLink } from '../config/site';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
+import DiagLink from './DiagLink.astro';
 
+interface Props {
+  etiqueta?: string;
+  titulo?: string;
+  // Texto y mensaje del botón de WhatsApp.
+  boton?: string;
+  mensaje?: string;
+  // Si viene, se agrega un botón principal a /diagnostico (origen "cierre") y WhatsApp pasa a segundo.
+  botonDiagnostico?: string;
+}
+
+const {
+  etiqueta = ctaFinal.etiqueta,
+  titulo = ctaFinal.titulo,
+  boton = ctaFinal.boton,
+  mensaje,
+  botonDiagnostico,
+} = Astro.props;
 const ig = instagramLink();
 ---
 
@@ -11,9 +29,16 @@ const ig = instagramLink();
   <span class="plus plus--a" aria-hidden="true">+</span>
   <span class="plus plus--b" aria-hidden="true">+</span>
   <div class="container cta__inner">
-    <p class="eyebrow cta__eyebrow reveal">{ctaFinal.etiqueta}</p>
-    <h2 id="cta-titulo" class="cta__title reveal">{ctaFinal.titulo}</h2>
-    <WaLink origen="cta-final" class="btn btn--light cta__btn reveal">{ctaFinal.boton}</WaLink>
+    <p class="eyebrow cta__eyebrow reveal">{etiqueta}</p>
+    <h2 id="cta-titulo" class="cta__title reveal">{titulo}</h2>
+    {botonDiagnostico ? (
+      <div class="cta__btns reveal">
+        <DiagLink origen="cierre" class="btn btn--light cta__btn">{botonDiagnostico}</DiagLink>
+        <WaLink origen="cta-final" mensaje={mensaje} class="btn btn--ghost-light cta__btn">{boton}</WaLink>
+      </div>
+    ) : (
+      <WaLink origen="cta-final" mensaje={mensaje} class="btn btn--light cta__btn reveal">{boton}</WaLink>
+    )}
     <ul class="cta__alt reveal">
       <li>
         <a href={`mailto:${contacto.email}`}><Icon name="mail" size={18} />{contacto.email}</a>
@@ -71,6 +96,25 @@ const ig = instagramLink();
     max-width: 420px;
     min-height: 60px;
     font-size: 1rem;
+  }
+
+  .cta__btns {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    justify-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .cta__btns {
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta__btns :global(.cta__btn) {
+      width: auto;
+      min-width: 300px;
+    }
   }
 
   .cta__alt {

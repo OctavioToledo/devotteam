@@ -1,6 +1,6 @@
 # Devott · Sitio institucional
 
-Landing de Devott: páginas web para emprendedores, con catálogo, carrito y pedidos que llegan armados a WhatsApp. Una sola página con navegación por anclas, tema claro y oscuro, y todo el contenido separado del código.
+Sitio de Devott, socio de crecimiento para negocios y empresas de Mendoza. Páginas: `/` (inicio), `/paginas-web` (catálogos con pedidos por WhatsApp), `/redes` (servicio de Bianca), `/diagnostico` y legales. Tema claro y oscuro, y todo el contenido separado del código.
 
 ## Stack: Astro
 
@@ -35,12 +35,32 @@ No hace falta tocar componentes. Todo está en estos archivos:
 
 | Qué | Dónde |
 |---|---|
-| Número de WhatsApp, correo, Instagram, mensajes precargados | `src/config/site.ts` |
-| Textos de todas las secciones (hero, problema, planes, proceso…) | `src/data/contenido.ts` |
-| Trabajos y carrusel del inicio | `src/data/proyectos.ts` |
+| WhatsApp, correo, mensajes precargados, link del formulario, títulos de SEO | `src/config/site.ts` |
+| Textos sueltos del inicio (hero, problema, para quién, cómo trabajamos, nosotros, cierre) | `src/data/home.ts` |
+| Método de cinco etapas | `src/data/metodo.ts` |
+| Servicios del inicio | `src/data/servicios.ts` |
+| Casos (solo se muestran los `publicado: true`) | `src/data/casos.ts` |
+| Ejemplos (demos con etiqueta "Ejemplo") | `src/data/ejemplos.ts` |
+| Profesionales aliados (solo con `consentimiento: true`) | `src/data/profesionales.ts` |
+| Preguntas del inicio (solo las `publicar: true`) | `src/data/faq-home.ts` |
+| Página del diagnóstico | `src/data/diagnostico.ts` |
+| Textos de /paginas-web (hero, problema, planes, proceso…) | `src/data/paginas-web.ts` |
+| Preguntas de /paginas-web | `src/data/faq.ts` |
+| Trabajos y carrusel de /paginas-web (y capturas de Ejemplos) | `src/data/proyectos.ts` |
 | Modelos de la librería | `src/data/modelos.ts` |
-| Preguntas frecuentes | `src/data/faq.ts` |
+| Redes y contenido | `src/data/redes.ts` |
 | Equipo, foto de Nosotros, video y testimonios | `src/data/equipo.ts` |
+
+### Interruptores
+
+- `site.diagnosticoSinCosto` (`site.ts`): en `true`, /diagnostico dice que es sin costo.
+- Pregunta "¿Trabajan fuera de Mendoza?" (`faq-home.ts`): completar `respuesta` y poner `publicar: true`.
+- Servicio "Personas y talento" y bloque de aliados: aparecen solos cuando `profesionales.ts` tiene alguien con `consentimiento: true`.
+- Anclas viejas del inicio (`#planes`, `#redes`…): se redirigen en `src/layouts/Base.astro` (`redirecciones`).
+
+### Analítica
+
+Eventos `whatsapp_click` (con `origen` y a veces `detalle`) y `diagnostico_click` (`origen`: hero, servicios, cierre, header, menu-mobile, formulario). Van a Vercel Analytics siempre y a GA4 solo con las cookies aceptadas (`src/scripts/main.ts`).
 
 ### Agregar un proyecto
 

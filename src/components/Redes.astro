@@ -4,15 +4,28 @@ import { redes } from '../data/redes';
 import { contactoBianca, mensajesRedes, instagramBiancaLink } from '../config/site';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
+
+interface Props {
+  // En /redes el título y la bajada van en el encabezado de la página (h1): acá se omiten y los subtítulos suben un nivel.
+  comoPagina?: boolean;
+}
+
+const { comoPagina = false } = Astro.props;
+const H2 = comoPagina ? 'h2' : 'h3';
+const H3 = comoPagina ? 'h3' : 'h4';
 ---
 
-<section class="section" id="redes" aria-labelledby="redes-titulo">
+<section class="section" id="redes" aria-labelledby={comoPagina ? 'redes-servicios' : 'redes-titulo'}>
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow reveal">{redes.etiqueta}</p>
-      <h2 id="redes-titulo" class="display reveal">{redes.titulo}</h2>
-      <p class="lead reveal">{redes.bajada}</p>
-    </div>
+    {comoPagina ? (
+      <h2 id="redes-servicios" class="sr-only">{redes.serviciosTitulo}</h2>
+    ) : (
+      <div class="section-head">
+        <p class="eyebrow reveal">{redes.etiqueta}</p>
+        <h2 id="redes-titulo" class="display reveal">{redes.titulo}</h2>
+        <p class="lead reveal">{redes.bajada}</p>
+      </div>
+    )}
 
     <ul class="servicios">
       {redes.servicios.map((s, i) => (
@@ -24,12 +37,12 @@ import WaLink from './WaLink.astro';
       ))}
     </ul>
 
-    <h3 class="mono redes__sub reveal">{redes.planesTitulo}</h3>
+    <H2 class="mono redes__sub reveal">{redes.planesTitulo}</H2>
     <ul class="planes">
       {redes.planes.map((p) => (
         <li class:list={['plan', 'plan--redes', 'reveal', p.destacado && 'plan--destacado']}>
           {p.destacado && <span class="mono plan__badge">{redes.badgeDestacado}</span>}
-          <h4 class="plan__name">{p.nombre}</h4>
+          <H3 class="plan__name">{p.nombre}</H3>
           <p class="plan__resumen">{p.resumen}</p>
           <ul class="plan__list">
             {p.incluye.map((x) => (
@@ -53,7 +66,7 @@ import WaLink from './WaLink.astro';
 
     <div class="redes__pie">
       <div class="reveal">
-        <h3 class="mono redes__sub">{redes.funcionaTitulo}</h3>
+        <H2 class="mono redes__sub">{redes.funcionaTitulo}</H2>
         <ol class="funciona">
           {redes.funciona.map((f, i) => (
             <li>

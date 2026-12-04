@@ -1,0 +1,47 @@
+---
+// Redes y contenido: servicio de Bianca. Todos los WhatsApp de esta página van a su número.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PaginaHero from '../components/PaginaHero.astro';
+import Redes from '../components/Redes.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import { seoRedes, contactoBianca, mensajesRedes } from '../config/site';
+import { redes } from '../data/redes';
+import { servicio } from '../lib/ld';
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const ld = [
+  servicio(Astro.site!, url, {
+    name: 'Gestión de redes sociales y creación de contenido',
+    serviceType: 'Gestión de redes sociales',
+    description: redes.bajada,
+    catalogo: 'Planes mensuales de redes y contenido',
+    ofertas: redes.planes.map((pl) => ({
+      name: `Redes y contenido plan ${pl.nombre}`,
+      description: `${pl.resumen}. ${pl.incluye.join('. ')}.`,
+    })),
+  }),
+];
+---
+
+<Base title={seoRedes.title} description={seoRedes.description} ld={ld}>
+  <Header cta="redes" />
+  <main id="contenido">
+    <PaginaHero
+      etiqueta={redes.etiqueta}
+      titulo={redes.tituloPagina}
+      destacado={redes.titulo}
+      bajada={redes.bajada}
+    />
+    <Redes comoPagina />
+  </main>
+  <Footer />
+  <WaFlotante
+    origen="redes"
+    detalle="flotante"
+    numero={contactoBianca.whatsapp}
+    mensaje={mensajesRedes.general}
+    etiqueta="Escribile a Bianca por WhatsApp"
+  />
+</Base>

@@ -1,0 +1,19 @@
+---
+// Botón al diagnóstico. Lleva siempre a /diagnostico (el formulario solo se enlaza desde esa página).
+// `origen` se registra como diagnostico_click (hero, servicios, cierre, header…).
+import Icon from './Icon.astro';
+
+interface Props {
+  origen: string;
+  class?: string;
+  flecha?: boolean;
+}
+
+const { origen, class: className = 'btn btn--primary', flecha = true } = Astro.props;
+const actual = Astro.url.pathname.replace(/\/$/, '') === '/diagnostico';
+---
+
+<a href="/diagnostico" class={className} data-diag={origen} aria-current={actual ? 'page' : undefined}>
+  <slot />
+  {flecha && <Icon name="flecha" />}
+</a>

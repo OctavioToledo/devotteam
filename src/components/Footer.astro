@@ -2,6 +2,12 @@
 import { site, contacto, instagramLink, waLink } from '../config/site';
 import Logo from './Logo.astro';
 
+interface Props {
+  // Mensaje del link de WhatsApp del pie. Por defecto, el general.
+  mensaje?: string;
+}
+
+const { mensaje } = Astro.props;
 const ig = instagramLink();
 ---
 
@@ -14,11 +20,17 @@ const ig = instagramLink();
     </div>
 
     <ul class="footer__list" aria-label="Contacto">
-      <li><a href={waLink()} target="_blank" rel="noopener" data-wa="footer">WhatsApp {contacto.whatsappVisible}</a></li>
+      <li><a href={waLink(mensaje)} target="_blank" rel="noopener" data-wa="footer">WhatsApp {contacto.whatsappVisible}</a></li>
       <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
       {ig ? (
         <li><a href={ig} target="_blank" rel="noopener">Instagram @{contacto.instagram}</a></li>
       ) : null}
+    </ul>
+
+    <ul class="footer__list" aria-label="Servicios">
+      <li><a href="/diagnostico">Diagnóstico de crecimiento</a></li>
+      <li><a href="/paginas-web">Páginas web</a></li>
+      <li><a href="/redes">Redes y contenido</a></li>
     </ul>
 
     <ul class="footer__list" aria-label="Legales">
@@ -92,7 +104,7 @@ const ig = instagramLink();
     }
 
     .footer__grid {
-      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
       align-items: start;
     }
 

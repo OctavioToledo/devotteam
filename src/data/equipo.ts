@@ -13,16 +13,16 @@ export type Integrante = {
 export const equipo: Integrante[] = [
   {
     nombre: 'Octavio Toledo',
-    area: 'Desarrollo',
-    rol: 'Desarrollador full stack',
-    bio: 'Desarrollador full stack con varios años de experiencia. Diseña y programa cada página a medida.',
+    area: 'Tecnología y sistemas',
+    rol: 'Desarrollador de software full stack',
+    bio: 'Desarrollador de software full stack. Diseña y construye sistemas, páginas y automatizaciones.',
     link: { texto: 'Ver perfil técnico', url: contacto.perfilTecnico },
   },
   {
     nombre: 'Bianca Toledo',
-    area: 'Gestión, ventas, redes y contenido',
-    rol: 'Gestión comercial, administración, redes sociales y creación de contenido',
-    bio: 'Licenciada en Gestión Ambiental, con experiencia en ventas, administración, auditorías y optimización de procesos. Te asesora y acompaña tu proyecto.',
+    area: 'Gestión, procesos y redes',
+    rol: 'Gestión, procesos, redes sociales y creación de contenido',
+    bio: 'Licenciada en Gestión Ambiental, con experiencia en ventas, administración, auditorías y optimización de procesos. Lleva las redes y acompaña cada proyecto.',
   },
 ];
 

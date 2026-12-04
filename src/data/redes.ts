@@ -11,7 +11,10 @@ export type PlanRedes = {
 
 export const redes = {
   etiqueta: 'Redes y contenido',
+  // H1 de /redes. `titulo` queda como frase destacada debajo.
+  tituloPagina: 'Redes y contenido para tu negocio',
   titulo: 'Instagram atrae, tu página vende',
+  serviciosTitulo: 'Servicios',
   bajada:
     'Bianca crea el contenido de tu negocio y, si querés, también maneja tu Instagram: publicaciones, historias y respuestas a mensajes. Visita tu local para generar contenido real.',
 

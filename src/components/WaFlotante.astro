@@ -1,9 +1,20 @@
 ---
 import WaLink from './WaLink.astro';
+
+interface Props {
+  // Por defecto: mensaje general de Devott. /paginas-web y /redes pasan el suyo.
+  mensaje?: string;
+  numero?: string;
+  origen?: string;
+  detalle?: string;
+  etiqueta?: string;
+}
+
+const { mensaje, numero, origen = 'flotante', detalle, etiqueta = 'Escribinos por WhatsApp' } = Astro.props;
 ---
 
 <div class="wa-float">
-  <WaLink origen="flotante" class="wa-float__btn" aria-label="Escribinos por WhatsApp">
+  <WaLink origen={origen} detalle={detalle} mensaje={mensaje} numero={numero} class="wa-float__btn" aria-label={etiqueta}>
     <span class="wa-float__label">WhatsApp</span>
   </WaLink>
 </div>

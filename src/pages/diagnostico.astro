@@ -1,0 +1,325 @@
+---
+// Diagnóstico de crecimiento. Es la única página con link al formulario (site.diagnosticoUrl, origen "formulario").
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PaginaHero from '../components/PaginaHero.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import WaLink from '../components/WaLink.astro';
+import Icon from '../components/Icon.astro';
+import { site, seoDiagnostico, mensajes } from '../config/site';
+import { diagnostico as d } from '../data/diagnostico';
+import { servicio } from '../lib/ld';
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const bajada = site.diagnosticoSinCosto ? `${d.bajada} ${d.sinCosto}` : d.bajada;
+const ld = [
+  servicio(Astro.site!, url, {
+    name: d.titulo.replace(/\.$/, ''),
+    serviceType: 'Diagnóstico de negocios',
+    description: d.bajada,
+  }),
+];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base title={seoDiagnostico.title} description={seoDiagnostico.description} ld={ld}>
+  <Header cta="diagnostico" />
+  <main id="contenido">
+    <PaginaHero etiqueta={d.etiqueta} titulo={d.titulo} bajada={bajada}>
+      <div class="acciones">
+        <a href={site.diagnosticoUrl} target="_blank" rel="noopener" class="btn btn--light" data-diag="formulario">
+          {d.boton} <Icon name="externo" />
+          <span class="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      </div>
+      <dl class="duracion">
+        {d.duracion.items.map((x) => (
+          <div>
+            <dt>{x.valor}</dt>
+            <dd>{x.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </PaginaHero>
+
+    <section class="section" id="que-es" aria-labelledby="que-es-titulo">
+      <div class="container bloque">
+        <p class="eyebrow reveal">{d.queEs.etiqueta}</p>
+        <div class="bloque__body">
+          <h2 id="que-es-titulo" class="display reveal">{d.queEs.titulo}</h2>
+          <p class="lead reveal">{d.queEs.texto}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="que-recibis" aria-labelledby="recibis-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">{d.recibis.etiqueta}</p>
+          <h2 id="recibis-titulo" class="display reveal">{d.recibis.titulo}</h2>
+        </div>
+        <ul class="tarjetas">
+          {d.recibis.items.map((x, i) => (
+            <li class:list={['tarjeta', 'reveal', i === 0 && 'tarjeta--inverse']}>
+              <span class="mono tarjeta__n">{pad(i + 1)}</span>
+              <h3 class="panel-title">{x.titulo}</h3>
+              <p>{x.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="despues" aria-labelledby="despues-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">{d.despues.etiqueta}</p>
+          <h2 id="despues-titulo" class="display reveal">{d.despues.titulo}</h2>
+        </div>
+        <ol class="pasos">
+          {d.despues.pasos.map((p, i) => (
+            <li class="paso reveal">
+              <span class="mono paso__n" aria-hidden="true">{pad(i + 1)}</span>
+              <div>
+                <h3 class="paso__titulo">{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="cierre field-dark" id="contacto" aria-labelledby="cierre-titulo">
+      <div class="container cierre__inner">
+        <div class="cierre__conf reveal">
+          <h2 id="cierre-titulo" class="mono cierre__etiqueta">{d.confidencialidad.etiqueta}</h2>
+          <p>{d.confidencialidad.texto}</p>
+          <a href={d.confidencialidad.link.href} class="link-mono cierre__link">{d.confidencialidad.link.texto}</a>
+        </div>
+        <div class="cierre__acciones reveal">
+          <a href={site.diagnosticoUrl} target="_blank" rel="noopener" class="btn btn--light" data-diag="formulario">
+            {d.boton} <Icon name="externo" />
+            <span class="sr-only">(se abre en una pestaña nueva)</span>
+          </a>
+          <p class="cierre__alt">{d.alternativa.titulo}</p>
+          <WaLink origen="diagnostico" mensaje={mensajes.diagnostico} class="btn btn--ghost-light">
+            {d.alternativa.boton}
+          </WaLink>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WaFlotante mensaje={mensajes.diagnostico} />
+</Base>
+
+<style>
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .acciones .btn {
+    width: 100%;
+  }
+
+  .duracion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 520px;
+    margin-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .duracion > div {
+    padding: 16px 12px 0 0;
+  }
+
+  .duracion > div + div {
+    padding-left: 12px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .duracion dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .duracion dd {
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .bloque {
+    display: grid;
+    gap: 24px;
+  }
+
+  .bloque__body {
+    display: grid;
+    gap: 24px;
+  }
+
+  .tarjetas {
+    display: grid;
+    gap: 16px;
+  }
+
+  .tarjeta {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 24px 20px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .tarjeta p {
+    color: var(--muted);
+  }
+
+  .tarjeta__n {
+    font-size: 0.8125rem;
+    color: var(--accent-text);
+  }
+
+  .tarjeta--inverse {
+    background: var(--surface-inverse);
+    border-color: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+
+  .tarjeta--inverse p,
+  .tarjeta--inverse .tarjeta__n {
+    color: color-mix(in srgb, var(--text-inverse) 75%, transparent);
+  }
+
+  .pasos {
+    display: grid;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .paso {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .paso__n {
+    padding-top: 6px;
+    font-size: 0.8125rem;
+    color: var(--accent-text);
+  }
+
+  .paso__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .paso p {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  .cierre {
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  .cierre__inner {
+    display: grid;
+    gap: 48px;
+  }
+
+  .cierre__conf {
+    display: grid;
+    gap: 12px;
+    max-width: 56ch;
+  }
+
+  .cierre__etiqueta {
+    font-size: 0.8125rem;
+    color: #c4f0ff;
+  }
+
+  .cierre__conf p {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .cierre__link {
+    justify-self: start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .cierre__link:hover {
+    color: #c4f0ff;
+  }
+
+  .cierre__acciones {
+    display: grid;
+    gap: 16px;
+  }
+
+  .cierre__alt {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  @media (min-width: 560px) {
+    .acciones .btn {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .bloque {
+      grid-template-columns: 1fr 3fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .tarjetas {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tarjeta {
+      padding: 32px 28px;
+    }
+
+    .paso {
+      grid-template-columns: 80px 1fr 1fr;
+      align-items: baseline;
+      gap: 24px;
+      padding: 28px 0;
+    }
+
+    .paso > div {
+      display: contents;
+    }
+
+    .paso p {
+      margin-top: 0;
+    }
+
+    .cierre__inner {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+    }
+  }
+</style>
