@@ -1,0 +1,188 @@
+---
+// /servicios: el diagnóstico como primer paso y los tres grupos, cada uno con su ancla (#vender-mas…).
+// Cada servicio cierra con un link: a su página, o a WhatsApp con "Me interesa [servicio]".
+import { servicios } from '../../data/servicios';
+import { mensajes } from '../../config/site';
+import { gruposVisibles } from '../../lib/servicios';
+import Hoja from './Hoja.astro';
+import DiagLink from '../DiagLink.astro';
+import WaLink from '../WaLink.astro';
+
+const d = servicios.diagnostico;
+const grupos = gruposVisibles();
+const l = servicios.linkPaginasWeb;
+---
+
+<section class="tono tono-papel serv-diag" aria-labelledby="diag-titulo">
+  <div class="container">
+    <Hoja rotulo={d.etiqueta} class="serv-diag__hoja">
+      <div class="serv-diag__cuerpo">
+        <h2 id="diag-titulo" class="serv-diag__nombre">{d.nombre}</h2>
+        <p class="serv-diag__texto">{d.texto}</p>
+        <DiagLink origen="servicios" class="btn btn--acento serv-diag__btn">{d.boton}</DiagLink>
+      </div>
+    </Hoja>
+  </div>
+</section>
+
+{grupos.map((g, gi) => (
+  <section
+    class:list={['tono grupo', gi % 2 === 0 ? 'tono-plano' : 'tono-papel']}
+    id={g.ancla}
+    aria-labelledby={`grupo-${g.ancla}`}
+  >
+    <div class="container grupo__grid">
+      <div class="grupo__cabeza">
+        <h2 id={`grupo-${g.ancla}`} class="grupo__nombre">{g.nombre}</h2>
+        <p class="grupo__resumen">{g.resumen}</p>
+      </div>
+
+      <ul class="servs">
+        {g.servicios.map((s) => (
+          <li class="serv entra">
+            <h3 class="serv__nombre">{s.nombre}</h3>
+            <ul class="serv__vinetas">{s.vinetas.map((v) => <li>{v}</li>)}</ul>
+            {s.cta.tipo === 'pagina' ? (
+              <a href={s.cta.href} class="link-acento serv__link">{s.cta.texto} →</a>
+            ) : (
+              <WaLink
+                origen="servicio"
+                detalle={s.id}
+                mensaje={mensajes.servicio(s.mensaje)}
+                class="link-acento serv__link"
+                icono={false}
+                aria-label={`${s.cta.texto}: ${s.nombre} (WhatsApp)`}
+              >
+                {s.cta.texto} por WhatsApp
+              </WaLink>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+))}
+
+<section class="tono tono-papel serv-seo">
+  <div class="container">
+    <p class="lectura">{l.antes}<a href="/paginas-web" class="link-acento">{l.texto}</a>{l.despues}</p>
+  </div>
+</section>
+
+<style>
+  :global(.serv-diag__hoja) {
+    max-width: 880px;
+  }
+
+  .serv-diag__cuerpo {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    padding: clamp(24px, 4vw, 48px);
+  }
+
+  .serv-diag__nombre {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .serv-diag__texto {
+    justify-self: stretch;
+    max-width: 52ch;
+    font-size: 1.125rem;
+    color: var(--suave);
+  }
+
+  :global(.serv-diag__btn) {
+    margin-top: 8px;
+  }
+
+  .grupo__grid {
+    display: grid;
+    gap: 32px;
+  }
+
+  .grupo__cabeza {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+
+  .grupo__nombre {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 1.7rem + 3vw, 4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.012em;
+  }
+
+  .grupo__resumen {
+    max-width: 30ch;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--acento-texto);
+  }
+
+  .servs {
+    display: grid;
+    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  }
+
+  .serv {
+    display: grid;
+    gap: 10px;
+    padding-block: 24px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  }
+
+  .serv__nombre {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .serv__vinetas {
+    display: grid;
+    gap: 4px;
+    color: var(--suave);
+  }
+
+  .serv__vinetas li {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    gap: 8px;
+  }
+
+  .serv__vinetas li::before {
+    content: '+';
+    font-family: var(--font-mono);
+    color: var(--acento-texto);
+  }
+
+  :global(.serv__link) {
+    justify-self: start;
+    font-weight: 600;
+  }
+
+  .serv-seo {
+    padding-block: 40px;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  @media (min-width: 900px) {
+    .grupo__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 64px;
+    }
+
+    .grupo__cabeza {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+    }
+  }
+</style>

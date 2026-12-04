@@ -1,0 +1,78 @@
+---
+// Hoja de plano apoyada sobre la grilla: una cara con sombra suave, una segunda hoja desplazada detrás
+// y marcas de registro "+" en las esquinas. Como máximo una por sección.
+interface Props {
+  class?: string;
+  // Desplazamiento de la hoja de atrás, en px.
+  capa?: number;
+  // Título chico en el borde superior de la hoja (el rótulo del plano).
+  rotulo?: string;
+}
+
+const { class: className, capa = 10, rotulo } = Astro.props;
+---
+
+<div class:list={['hoja', className]} style={`--capa:${capa}px`}>
+  <span class="hoja__capa" aria-hidden="true"></span>
+  <div class="hoja__cara">
+    {rotulo && <p class="hoja__rotulo">{rotulo}</p>}
+    <slot />
+  </div>
+  <span class="hoja__marca hoja__marca--a" aria-hidden="true">+</span>
+  <span class="hoja__marca hoja__marca--b" aria-hidden="true">+</span>
+  <span class="hoja__marca hoja__marca--c" aria-hidden="true">+</span>
+  <span class="hoja__marca hoja__marca--d" aria-hidden="true">+</span>
+</div>
+
+<style>
+  .hoja {
+    position: relative;
+    margin-right: var(--capa);
+    margin-bottom: var(--capa);
+  }
+
+  .hoja__capa {
+    position: absolute;
+    inset: 0;
+    transform: translate(var(--capa), var(--capa));
+    background: var(--hoja-capa);
+    border: 1px solid var(--hoja-borde);
+    border-radius: 2px;
+  }
+
+  .hoja__cara {
+    position: relative;
+    background: var(--hoja);
+    color: var(--papel-texto);
+    border: 1px solid var(--hoja-borde);
+    border-radius: 2px;
+    box-shadow: var(--hoja-sombra);
+    --suave: var(--papel-suave);
+    --acento-texto: var(--acento-tinta);
+  }
+
+  .hoja__rotulo {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--hoja-borde);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--suave);
+  }
+
+  .hoja__marca {
+    position: absolute;
+    z-index: 1;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1;
+    color: var(--acento-linea);
+    pointer-events: none;
+  }
+
+  .hoja__marca--a { top: -8px; left: -5px; }
+  .hoja__marca--b { top: -8px; right: -5px; }
+  .hoja__marca--c { bottom: -8px; left: -5px; }
+  .hoja__marca--d { bottom: -8px; right: -5px; }
+</style>

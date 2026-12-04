@@ -1,0 +1,82 @@
+---
+// Franja de impacto: una sola frase grande sobre el plano, y la respuesta con el acento.
+import { inicio } from '../../data/home';
+
+const f = inicio.franja;
+---
+
+<section class="tono tono-plano franja" id="que-hacemos" aria-labelledby="franja-titulo">
+  <div class="container franja__inner">
+    <h2 id="franja-titulo" class="franja__titulo entra">{f.titulo}</h2>
+    <span class="franja__linea traza dibuja" aria-hidden="true"></span>
+    <p class="franja__cierre entra">{f.cierre}</p>
+  </div>
+  <span class="franja__marca franja__marca--a" aria-hidden="true">+</span>
+  <span class="franja__marca franja__marca--b" aria-hidden="true">+</span>
+</section>
+
+<style>
+  .franja {
+    padding-block: clamp(80px, 14vw, 200px);
+    overflow: hidden;
+  }
+
+  .franja__inner {
+    display: grid;
+    gap: 28px;
+  }
+
+  .franja__titulo {
+    max-width: 13ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .franja__linea {
+    width: min(100%, 520px);
+    height: 2px;
+  }
+
+  .franja__cierre {
+    max-width: 28ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.375rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--acento);
+  }
+
+  .franja__marca {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .franja__marca--a { top: 32px; right: 8%; }
+  .franja__marca--b { bottom: 32px; left: 6%; }
+
+  @media (min-width: 900px) {
+    .franja__inner {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
+      column-gap: 64px;
+    }
+
+    .franja__linea {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+    }
+
+    .franja__cierre {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

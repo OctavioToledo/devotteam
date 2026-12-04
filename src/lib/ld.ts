@@ -4,7 +4,8 @@ import { site, contacto, instagramLink, waLink } from '../config/site';
 import { equipo } from '../data/equipo';
 import { servicios } from '../data/servicios';
 import { hayProfesionales } from '../data/profesionales';
-import { heroHome } from '../data/home';
+import { inicio } from '../data/home';
+import { sinMarcas } from './titulo';
 
 type Nodo = Record<string, unknown>;
 
@@ -15,7 +16,7 @@ const areaServed = [
   { '@type': 'State', name: site.provincia },
 ];
 
-// Servicios visibles hoy en el inicio (respeta "Personas y talento" según profesionales.ts).
+// Servicios visibles hoy (respeta "Personas y talento" según profesionales.ts).
 export const serviciosVisibles = () =>
   servicios.grupos.flatMap((g) => g.servicios.filter((s) => !s.requiereProfesionales || hayProfesionales));
 
@@ -29,7 +30,7 @@ export const organizacion = (base: URL, ogImage: string): Nodo => {
     name: site.name,
     alternateName: site.firma,
     description: site.description,
-    slogan: heroHome.titulo,
+    slogan: sinMarcas(inicio.hero.titulo),
     url: new URL('/', base).href,
     logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', base).href, width: 180, height: 180 },
     image: ogImage,
@@ -143,3 +144,32 @@ export const faqPage = (url: URL, items: { pregunta: string; respuesta: string }
           acceptedAnswer: { '@type': 'Answer', text: f.respuesta },
         })),
       };
+
+// Lista de servicios de una página (/servicios), enlazados a la empresa del inicio.
+export const listaServicios = (base: URL, url: URL, items: { nombre: string; descripcion: string; url?: string }[]): Nodo => ({
+  '@type': 'ItemList',
+  '@id': `${url.href}#servicios`,
+  itemListElement: items.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: s.nombre,
+      description: s.descripcion,
+      provider: { '@id': idInicio(base, 'organizacion') },
+      areaServed,
+      ...(s.url ? { url: s.url } : {}),
+    },
+  })),
+});
+
+// Personas del equipo (/nosotros), enlazadas a la empresa del inicio.
+export const personas = (base: URL): Nodo[] =>
+  equipo.map((p) => ({
+    '@type': 'Person',
+    name: p.nombre,
+    jobTitle: p.rol,
+    description: p.bio,
+    worksFor: { '@id': idInicio(base, 'organizacion') },
+    ...(p.link ? { url: p.link.url } : {}),
+  }));

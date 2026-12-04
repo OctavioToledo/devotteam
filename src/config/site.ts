@@ -66,7 +66,31 @@ export const seoRedes = {
 export const seoDiagnostico = {
   title: 'Diagnóstico de crecimiento para tu negocio | Devott',
   description:
-    'Un formulario corto y una charla para encontrar la mayor oportunidad de crecimiento de tu negocio, con tres acciones para los próximos 30 días y qué vamos a medir.',
+    'Un formulario de 10 a 15 minutos y una charla para encontrar la mayor oportunidad de tu negocio y qué hacer en los próximos 30 días.',
+};
+
+export const seoServicios = {
+  title: 'Servicios para hacer crecer tu negocio en Mendoza | Devott',
+  description:
+    'Redes, páginas web, atención por WhatsApp, procesos, equipos, sistemas a medida y medición para negocios de Mendoza. Empezamos por un diagnóstico.',
+};
+
+export const seoComoTrabajamos = {
+  title: 'Cómo trabajamos: método en cinco etapas | Devott',
+  description:
+    'Diagnóstico, implementación y medición: las cinco preguntas que ordenan tu negocio, los pasos de trabajo y las preguntas frecuentes.',
+};
+
+export const seoCasos = {
+  title: 'Casos y ejemplos de trabajo | Devott Mendoza',
+  description:
+    'Casos reales con el punto de partida, qué hicimos y qué estamos midiendo, y ejemplos de soluciones a medida para distintos rubros.',
+};
+
+export const seoNosotros = {
+  title: 'Nosotros: Octavio y Bianca | Devott Mendoza',
+  description:
+    'Somos Octavio y Bianca: hermanos, emprendedores y mendocinos. Tecnología, gestión, procesos y redes. Hablás directo con quienes hacen el trabajo.',
 };
 
 export const mensajes = {

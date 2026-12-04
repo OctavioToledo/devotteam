@@ -11,6 +11,8 @@ export type Caso = {
   // Texto visible arriba de la tarjeta, para casos que necesitan una aclaración (ej. emprendimiento propio).
   aclaracion?: string;
   partida: string;
+  // Versión de una línea para el inicio.
+  partidaCorta: string;
   hicimos: string[];
   medimos: string[];
   resultado?: { texto: string; fecha: string };
@@ -20,7 +22,7 @@ export type Caso = {
 
 export const casosTexto = {
   etiqueta: 'Casos',
-  titulo: 'Casos reales.',
+  titulo: 'Casos *reales*.',
   bajada: 'Mostramos el punto de partida, qué hicimos y qué estamos midiendo. Los resultados aparecen cuando están medidos.',
   rotulos: {
     partida: 'Punto de partida',
@@ -40,9 +42,10 @@ export const casos: Caso[] = [
     aclaracion: "Verto's es nuestro emprendimiento familiar: ahí probamos primero todo lo que después recomendamos.",
     partida:
       'Emprendimiento familiar de panchos a la masa en San Martín (Mendoza). Retomó en noviembre de 2026, con retiro y delivery de miércoles a domingo a la noche, y arrancó con el boca en boca.',
+    partidaCorta: 'Emprendimiento familiar de panchos a la masa en San Martín (Mendoza), que retomó en noviembre de 2026.',
     hicimos: ['Página con el menú y el pedido armado por WhatsApp', 'Aviso de abierto o cerrado según el horario'],
     medimos: ['Pedidos por semana', 'Cuántos pedidos llegan por la página y cuántos por mensaje directo'],
-    sitio: 'https://vertos.vercel.app',
+    sitio: 'https://vertos.com.ar',
   },
 ];
 

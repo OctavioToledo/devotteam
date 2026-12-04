@@ -38,6 +38,8 @@
 - [ ] Profesionales aliados (con consentimiento por escrito y matrícula si corresponde) → `src/data/profesionales.ts`.
 - [ ] Otros casos con permiso del cliente → `src/data/casos.ts`.
 - [ ] Resultado medido de Verto's, con fecha, cuando exista.
+- [x] Verto's con su dominio propio (vertos.com.ar) en el caso y en Trabajos.
+- [x] Descripción de /diagnostico más corta (132 caracteres).
 
 ## Más adelante
 - [x] Google Search Console: propiedad de dominio `devott.com.ar` (registro TXT en Vercel DNS).

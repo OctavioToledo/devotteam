@@ -1,7 +1,14 @@
 ---
 import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
+// Las fuentes de la primera pantalla se precargan: llegan antes del primer pintado y no corren nada (CLS 0).
+import fuenteTitulo from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import fuenteCursiva from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2?url';
+import fuenteTexto from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import fuenteMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url';
+const precargas = [fuenteTitulo, fuenteCursiva, fuenteTexto, fuenteMono];
 import '../styles/global.css';
 import { site, legal } from '../config/site';
 import CookieAviso from '../components/CookieAviso.astro';
@@ -58,7 +65,7 @@ const jsonLd = {
   ],
 };
 
-// Anclas del inicio viejo (one-page de catálogos) → secciones con el mismo id en /paginas-web; #redes → /redes.
+// Anclas de inicios anteriores → sus páginas nuevas (catálogos → /paginas-web; #redes → /redes; el resto, abajo).
 const redirecciones: Record<string, string> = {
   planes: '/paginas-web#planes',
   modelos: '/paginas-web#modelos',
@@ -67,6 +74,14 @@ const redirecciones: Record<string, string> = {
   despues: '/paginas-web#despues',
   servicio: '/paginas-web#servicio',
   redes: '/redes',
+  // Inicio largo (primera vuelta) → páginas propias. #que-hacemos, #para-quien y #contacto siguen en el inicio.
+  servicios: '/servicios',
+  metodo: '/como-trabajamos#metodo',
+  'como-trabajamos': '/como-trabajamos',
+  preguntas: '/como-trabajamos#preguntas',
+  casos: '/casos',
+  ejemplos: '/casos#ejemplos',
+  nosotros: '/nosotros',
 };
 ---
 
@@ -75,6 +90,7 @@ const redirecciones: Record<string, string> = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {precargas.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <!-- Anclas viejas: antes de la analítica, para no contar la visita dos veces. -->
     {anclasViejas && (
       <script is:inline define:vars={{ redirecciones }}>
@@ -107,8 +123,7 @@ const redirecciones: Record<string, string> = {
     <meta name="geo.placename" content={site.ciudad} />
     <meta name="format-detection" content="telephone=no" />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
-    <meta name="theme-color" content="#09234f" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#060d1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#09234f" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -139,9 +154,10 @@ const redirecciones: Record<string, string> = {
       (function () {
         var d = document.documentElement;
         d.classList.remove('no-js');
+        // Claro por defecto; oscuro solo si el visitante lo eligió con el selector.
+        d.setAttribute('data-theme', 'light');
         try {
-          var t = localStorage.getItem('devott-tema');
-          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+          if (localStorage.getItem('devott-tema') === 'dark') d.setAttribute('data-theme', 'dark');
         } catch (e) {}
       })();
     </script>

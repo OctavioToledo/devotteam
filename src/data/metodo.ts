@@ -1,4 +1,4 @@
-// Método de cinco etapas. Lo usan la consola del hero y la sección "Método" del inicio.
+// Método de cinco etapas. Lo usan el plano del inicio (#cinco-preguntas) y /como-trabajamos.
 
 export type Etapa = {
   nombre: string;

@@ -4,9 +4,12 @@ import { contacto, instagramLink } from '../config/site';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
 import DiagLink from './DiagLink.astro';
+import { tramos } from '../lib/titulo';
 
 interface Props {
+  // Ya no se muestra (menos rótulos); queda por compatibilidad.
   etiqueta?: string;
+  // Admite *una palabra destacada*.
   titulo?: string;
   // Texto y mensaje del botón de WhatsApp.
   boton?: string;
@@ -16,7 +19,6 @@ interface Props {
 }
 
 const {
-  etiqueta = ctaFinal.etiqueta,
   titulo = ctaFinal.titulo,
   boton = ctaFinal.boton,
   mensaje,
@@ -25,21 +27,20 @@ const {
 const ig = instagramLink();
 ---
 
-<section class="cta field-dark" id="contacto" aria-labelledby="cta-titulo">
+<section class="cta tono-plano" id="contacto" aria-labelledby="cta-titulo">
   <span class="plus plus--a" aria-hidden="true">+</span>
   <span class="plus plus--b" aria-hidden="true">+</span>
   <div class="container cta__inner">
-    <p class="eyebrow cta__eyebrow reveal">{etiqueta}</p>
-    <h2 id="cta-titulo" class="cta__title reveal">{titulo}</h2>
+    <h2 id="cta-titulo" class="cta__title entra">{tramos(titulo).map((p) => (p.em ? <em>{p.t}</em> : p.t))}</h2>
     {botonDiagnostico ? (
-      <div class="cta__btns reveal">
-        <DiagLink origen="cierre" class="btn btn--light cta__btn">{botonDiagnostico}</DiagLink>
+      <div class="cta__btns entra">
+        <DiagLink origen="cierre" class="btn btn--acento cta__btn">{botonDiagnostico}</DiagLink>
         <WaLink origen="cta-final" mensaje={mensaje} class="btn btn--ghost-light cta__btn">{boton}</WaLink>
       </div>
     ) : (
-      <WaLink origen="cta-final" mensaje={mensaje} class="btn btn--light cta__btn reveal">{boton}</WaLink>
+      <WaLink origen="cta-final" mensaje={mensaje} class="btn btn--acento cta__btn entra">{boton}</WaLink>
     )}
-    <ul class="cta__alt reveal">
+    <ul class="cta__alt entra">
       <li>
         <a href={`mailto:${contacto.email}`}><Icon name="mail" size={18} />{contacto.email}</a>
       </li>
@@ -65,7 +66,7 @@ const ig = instagramLink();
     position: absolute;
     font-family: var(--font-mono);
     font-size: 20px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--acento);
   }
 
   .plus--a { top: 32px; left: 10%; }
@@ -78,17 +79,20 @@ const ig = instagramLink();
     text-align: center;
   }
 
-  .cta__eyebrow {
-    color: #c4f0ff;
-  }
-
   .cta__title {
     max-width: 16ch;
     font-family: var(--font-display);
-    font-size: var(--text-hero);
-    font-weight: 500;
-    line-height: 1.02;
+    font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+
+  .cta__title em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--acento);
   }
 
   :global(.cta__btn) {

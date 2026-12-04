@@ -1,94 +1,130 @@
 ---
+// Qué incluye: lista compacta en dos columnas. "Se puede sumar después", en un desplegable.
 import { incluye } from '../data/paginas-web';
 import Icon from './Icon.astro';
+import Titulo from './v2/Titulo.astro';
 ---
 
-<section class="section" id="incluye" aria-labelledby="incluye-titulo">
+<section class="tono tono-plano" id="incluye" aria-labelledby="incluye-titulo">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow reveal">{incluye.etiqueta}</p>
-      <h2 id="incluye-titulo" class="display reveal">{incluye.titulo}</h2>
-    </div>
+    <Titulo id="incluye-titulo" texto={incluye.titulo} class="titulo incluye__titulo entra" />
 
     <ul class="incluye">
       {incluye.items.map((it) => (
-        <li class="item reveal">
-          <Icon name="check" size={20} class="item__icon" />
+        <li class="item">
+          <Icon name="check" size={18} class="item__icon" />
           <div>
-            <h3 class="item__title">{it.titulo}</h3>
-            <p>{it.texto}</p>
+            <h3 class="item__titulo">{it.titulo}</h3>
+            <p class="item__texto">{it.texto}</p>
           </div>
         </li>
       ))}
     </ul>
 
-    <div class="extra reveal">
-      <h3 class="mono extra__title">{incluye.despues.titulo}</h3>
-      <ul class="extra__list">
-        {incluye.despues.items.map((x) => <li class="chip">{x}</li>)}
+    <details class="extra">
+      <summary>{incluye.despues.titulo}</summary>
+      <ul class="extra__lista">
+        {incluye.despues.items.map((x) => <li>{x}</li>)}
       </ul>
-    </div>
+    </details>
   </div>
 </section>
 
 <style>
+  :global(.incluye__titulo) {
+    max-width: 20ch;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
   .incluye {
     display: grid;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
   }
 
   .item {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 14px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: 18px 1fr;
+    gap: 8px;
+    align-items: start;
   }
 
   .item :global(.item__icon) {
+    margin-top: 3px;
+    color: var(--acento);
+  }
+
+  .item__titulo {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .item__texto {
     margin-top: 2px;
-    color: var(--accent);
-  }
-
-  .item__title {
-    font-size: 1.0625rem;
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .item p {
-    margin-top: 4px;
-    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--suave);
   }
 
   .extra {
-    display: grid;
-    gap: 16px;
-    margin-top: 40px;
-    padding: 20px;
-    background: var(--bg-alt);
-    border: 1px solid var(--rule-strong);
+    margin-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   }
 
-  .extra__title {
-    font-size: 0.8125rem;
-    color: var(--accent-text);
+  .extra summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 56px;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .extra__list {
+  .extra summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .extra summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--acento);
+  }
+
+  .extra[open] summary::after {
+    content: '−';
+  }
+
+  .extra__lista {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 8px 20px;
+    padding-bottom: 18px;
+    color: var(--suave);
   }
 
-  @media (min-width: 768px) {
+  .extra__lista li::before {
+    content: '+ ';
+    font-family: var(--font-mono);
+    color: var(--acento);
+  }
+
+  @media (min-width: 900px) {
     .incluye {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 48px;
+      gap: 28px 48px;
     }
 
-    .item:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
+    .item__titulo {
+      font-size: 1.0625rem;
+    }
+
+    .item__texto {
+      font-size: 0.9375rem;
     }
   }
 </style>

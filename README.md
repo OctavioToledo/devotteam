@@ -1,6 +1,6 @@
 # Devott · Sitio institucional
 
-Sitio de Devott, socio de crecimiento para negocios y empresas de Mendoza. Páginas: `/` (inicio), `/paginas-web` (catálogos con pedidos por WhatsApp), `/redes` (servicio de Bianca), `/diagnostico` y legales. Tema claro y oscuro, y todo el contenido separado del código.
+Sitio de Devott, socio de crecimiento para negocios y empresas de Mendoza. Páginas: `/` (inicio corto), `/servicios`, `/como-trabajamos`, `/casos`, `/nosotros`, `/paginas-web` (catálogos con pedidos por WhatsApp), `/redes` (servicio de Bianca), `/diagnostico` y legales. Sistema visual: ver la primera sección de [design.md](design.md). Tema claro y oscuro, y todo el contenido separado del código.
 
 ## Stack: Astro
 
@@ -36,31 +36,32 @@ No hace falta tocar componentes. Todo está en estos archivos:
 | Qué | Dónde |
 |---|---|
 | WhatsApp, correo, mensajes precargados, link del formulario, títulos de SEO | `src/config/site.ts` |
-| Textos sueltos del inicio (hero, problema, para quién, cómo trabajamos, nosotros, cierre) | `src/data/home.ts` |
+| Textos del inicio (hero, identificación, franja, títulos de sección, cierre). `*palabra*` = palabra destacada del título | `src/data/home.ts` |
+| Página /como-trabajamos (problema, pilares, pasos) | `src/data/como-trabajamos.ts` |
 | Método de cinco etapas | `src/data/metodo.ts` |
-| Servicios del inicio | `src/data/servicios.ts` |
+| Servicios (inicio y /servicios, con el ancla y el resumen de cada grupo) | `src/data/servicios.ts` |
 | Casos (solo se muestran los `publicado: true`) | `src/data/casos.ts` |
 | Ejemplos (demos con etiqueta "Ejemplo") | `src/data/ejemplos.ts` |
 | Profesionales aliados (solo con `consentimiento: true`) | `src/data/profesionales.ts` |
-| Preguntas del inicio (solo las `publicar: true`) | `src/data/faq-home.ts` |
+| Preguntas de /como-trabajamos (solo las `publicar: true`) | `src/data/faq-home.ts` |
 | Página del diagnóstico | `src/data/diagnostico.ts` |
 | Textos de /paginas-web (hero, problema, planes, proceso…) | `src/data/paginas-web.ts` |
 | Preguntas de /paginas-web | `src/data/faq.ts` |
 | Trabajos y carrusel de /paginas-web (y capturas de Ejemplos) | `src/data/proyectos.ts` |
-| Modelos de la librería | `src/data/modelos.ts` |
+| Modelos de la librería (se muestran dentro de Trabajos, con "Modelo disponible") | `src/data/modelos.ts` |
 | Redes y contenido | `src/data/redes.ts` |
-| Equipo, foto de Nosotros, video y testimonios | `src/data/equipo.ts` |
+| Equipo, textos y foto de /nosotros, video y testimonios | `src/data/equipo.ts` |
 
 ### Interruptores
 
 - `site.diagnosticoSinCosto` (`site.ts`): en `true`, /diagnostico dice que es sin costo.
 - Pregunta "¿Trabajan fuera de Mendoza?" (`faq-home.ts`): completar `respuesta` y poner `publicar: true`.
 - Servicio "Personas y talento" y bloque de aliados: aparecen solos cuando `profesionales.ts` tiene alguien con `consentimiento: true`.
-- Anclas viejas del inicio (`#planes`, `#redes`…): se redirigen en `src/layouts/Base.astro` (`redirecciones`).
+- Anclas viejas del inicio (`#planes`, `#redes`, `#servicios`, `#casos`, `#preguntas`…): se redirigen a sus páginas en `src/layouts/Base.astro` (`redirecciones`).
 
 ### Analítica
 
-Eventos `whatsapp_click` (con `origen` y a veces `detalle`) y `diagnostico_click` (`origen`: hero, servicios, cierre, header, menu-mobile, formulario). Van a Vercel Analytics siempre y a GA4 solo con las cookies aceptadas (`src/scripts/main.ts`).
+Eventos `whatsapp_click` (con `origen` y a veces `detalle`) y `diagnostico_click` (`origen`: hero, identificacion, servicios, cierre, header, menu-mobile, formulario). Van a Vercel Analytics siempre y a GA4 solo con las cookies aceptadas (`src/scripts/main.ts`).
 
 ### Agregar un proyecto
 
@@ -122,10 +123,12 @@ src/
   data/                 contenido editable
   assets/proyectos/     capturas de los trabajos
   components/           una sección por archivo
+  components/v2/        sistema visual de planos (títulos, hojas, plano del método…)
+  lib/                  schema.org, títulos con palabra destacada, servicios visibles
   layouts/Base.astro    <head>, SEO, Open Graph, schema.org
   scripts/main.ts       analítica y animaciones
   styles/global.css     tokens y estilos base
-  pages/index.astro     arma la página
+  pages/                una página por archivo (index = inicio)
   pages/robots.txt.ts   robots.txt con la URL del sitio
 public/                 favicon, apple-touch-icon, og.png
 ```

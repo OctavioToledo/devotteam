@@ -11,18 +11,19 @@ import { legal } from '../config/site';
       rechazás, la página funciona igual. <a href="/cookies">Más información sobre las cookies</a>
     </p>
     <div class="cookies__actions">
-      <button type="button" class="btn btn--primary" data-cookies-aceptar>Aceptar</button>
-      <button type="button" class="btn btn--outline" data-cookies-rechazar>Rechazar</button>
+      <button type="button" class="btn cookies__btn" data-cookies-aceptar>Aceptar</button>
+      <button type="button" class="btn cookies__btn" data-cookies-rechazar>Rechazar</button>
     </div>
   </div>
 </section>
 
 <style>
+  /* Celular: una franja compacta pegada abajo (menos de 150 px), sin tapar el botón principal.
+     Escritorio: una tarjeta chica en la esquina. Aceptar y Rechazar tienen el mismo peso visual. */
   .cookies {
     position: fixed;
     inset: auto 0 0;
     z-index: 60;
-    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
     pointer-events: none;
   }
 
@@ -32,25 +33,31 @@ import { legal } from '../config/site';
 
   .cookies__box {
     display: grid;
-    gap: 14px;
-    max-width: 440px;
-    padding: 20px;
+    gap: 8px;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
     background: var(--surface);
     color: var(--text);
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-    font-size: 0.9375rem;
+    border-top: 1px solid var(--rule-strong);
+    box-shadow: 0 -8px 24px rgba(9, 35, 79, 0.14);
+    font-size: 0.8125rem;
+    line-height: 1.4;
     pointer-events: auto;
   }
 
+  /* El título queda para los lectores de pantalla en el celular; se ve desde tablet. */
   .cookies__title {
-    font-size: 0.8125rem;
-    color: var(--accent-text);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .cookies a {
-    color: var(--accent-text);
+    color: inherit;
+    text-decoration-color: var(--acento-linea);
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
 
@@ -60,15 +67,43 @@ import { legal } from '../config/site';
     gap: 8px;
   }
 
-  .cookies .btn {
+  .cookies__btn {
     min-height: 44px;
-    padding: 10px 14px;
+    padding: 8px 14px;
     font-size: 0.8125rem;
+    background: transparent;
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  .cookies__btn:hover {
+    background: var(--text);
+    color: var(--surface);
   }
 
   @media (min-width: 768px) {
     .cookies {
       padding: 0 24px 24px;
+    }
+
+    .cookies__box {
+      gap: 14px;
+      max-width: 440px;
+      padding: 20px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(9, 35, 79, 0.18);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .cookies__title {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      font-size: 0.8125rem;
     }
   }
 </style>

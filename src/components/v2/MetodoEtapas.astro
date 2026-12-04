@@ -1,0 +1,182 @@
+---
+// /como-trabajamos: las cinco etapas del método, desplegables (details/summary: funciona sin JavaScript).
+import { metodo } from '../../data/metodo';
+import { comoTrabajamos } from '../../data/como-trabajamos';
+import Titulo from './Titulo.astro';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="tono tono-plano etapas" id="metodo" aria-labelledby="etapas-titulo">
+  <div class="container etapas__grid">
+    <div class="etapas__cabeza">
+      <Titulo id="etapas-titulo" texto={comoTrabajamos.metodo.titulo} class="titulo entra" />
+      <p class="lectura">{comoTrabajamos.metodo.ayuda}</p>
+    </div>
+
+    <ol class="etapas__lista">
+      {metodo.etapas.map((e, i) => (
+        <li>
+          <details class="etapa" open={i === 0}>
+            <summary class="etapa__resumen">
+              <span class="etapa__nodo" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="etapa__txt">
+                <span class="etapa__nombre">{e.nombre}</span>
+                <span class="etapa__pregunta">{e.pregunta}</span>
+              </span>
+              <span class="etapa__signo" aria-hidden="true"></span>
+            </summary>
+            <p class="etapa__texto">{e.texto}</p>
+          </details>
+        </li>
+      ))}
+    </ol>
+    <p class="etapas__cierre">{metodo.cierre}</p>
+  </div>
+</section>
+
+<style>
+  .etapas__grid {
+    display: grid;
+    gap: 32px;
+  }
+
+  .etapas__cabeza {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  .etapas__lista {
+    position: relative;
+    display: grid;
+  }
+
+  /* El riel que une las etapas */
+  .etapas__lista::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: var(--acento-linea);
+  }
+
+  .etapa__resumen {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr 24px;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    padding-block: 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .etapa__resumen::-webkit-details-marker {
+    display: none;
+  }
+
+  .etapa__nodo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--acento-linea);
+    border-radius: 50%;
+    background: var(--plano);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--acento);
+  }
+
+  .etapa[open] .etapa__nodo {
+    background: var(--acento);
+    color: #09234f;
+  }
+
+  .etapa__txt {
+    display: grid;
+  }
+
+  .etapa__nombre {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--suave);
+  }
+
+  .etapa__pregunta {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .etapa__signo {
+    position: relative;
+    width: 16px;
+    height: 16px;
+  }
+
+  .etapa__signo::before,
+  .etapa__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+
+  .etapa__signo::after {
+    transform: rotate(90deg);
+  }
+
+  .etapa[open] .etapa__signo::after {
+    transform: rotate(0deg);
+  }
+
+  .etapa__resumen:hover .etapa__pregunta {
+    color: var(--acento);
+  }
+
+  .etapa__texto {
+    padding: 0 0 16px 56px;
+    font-size: 1.125rem;
+    color: var(--suave);
+  }
+
+  .etapas__cierre {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.25;
+    color: var(--acento);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .etapa__signo::after {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .etapas__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 64px;
+    }
+
+    .etapas__cierre {
+      grid-column: 2;
+      padding-left: 56px;
+    }
+  }
+</style>

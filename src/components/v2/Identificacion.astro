@@ -1,0 +1,111 @@
+---
+// Identificación: el cliente se reconoce en uno de tres momentos. Una sola acción debajo de las tres.
+// Cada momento lleva una regla de plano que se llena de a un tercio: la progresión, sin números.
+import { inicio } from '../../data/home';
+import Titulo from './Titulo.astro';
+import DiagLink from '../DiagLink.astro';
+
+const d = inicio.identificacion;
+---
+
+<section class="tono tono-papel ident" id="para-quien" aria-labelledby="ident-titulo">
+  <div class="container">
+    <Titulo id="ident-titulo" texto={d.titulo} class="titulo ident__titulo entra" />
+
+    <ul class="momentos">
+      {d.items.map((m, i) => (
+        <li class="momento entra" style={`--i:${i}`}>
+          <span class="regla" aria-hidden="true">
+            <span class="regla__lleno" style={`width:${((i + 1) / d.items.length) * 100}%`}></span>
+          </span>
+          <h3 class="momento__titulo">{m.titulo}</h3>
+          <p class="momento__texto">{m.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="ident__cierre entra">
+      <span>{d.cierre.pregunta}</span>
+      <DiagLink origen="identificacion" class="link-acento ident__link" flecha={false}>{d.cierre.link}</DiagLink>
+    </p>
+  </div>
+</section>
+
+<style>
+  :global(.ident__titulo) {
+    max-width: 14ch;
+  }
+
+  .momentos {
+    display: grid;
+    gap: 32px;
+    margin-top: clamp(32px, 6vw, 72px);
+  }
+
+  .momento {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    transition-delay: calc(var(--i) * 80ms);
+  }
+
+  .regla {
+    position: relative;
+    display: block;
+    height: 10px;
+    border-bottom: 1px solid var(--rule-strong);
+    background-image: linear-gradient(90deg, var(--rule-strong) 1px, transparent 1px);
+    background-size: 10% 6px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+  }
+
+  .regla__lleno {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--acento-linea);
+  }
+
+  .momento__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .momento__texto {
+    max-width: 30ch;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--suave);
+  }
+
+  .ident__cierre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    margin-top: clamp(40px, 6vw, 72px);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  :global(.ident__link) {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  @media (min-width: 900px) {
+    .momentos {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+  }
+</style>

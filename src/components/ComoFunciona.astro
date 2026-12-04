@@ -3,30 +3,27 @@ import { Picture } from 'astro:assets';
 import { comoFunciona } from '../data/paginas-web';
 import Icon from './Icon.astro';
 import pedido from '../assets/pedido-whatsapp.png';
+import Titulo from './v2/Titulo.astro';
 ---
 
-<section class="section section--alt" id="servicio" aria-labelledby="funciona-titulo">
+<section class="tono tono-papel" id="servicio" aria-labelledby="funciona-titulo">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow reveal">{comoFunciona.etiqueta}</p>
-      <h2 id="funciona-titulo" class="display reveal">{comoFunciona.titulo}</h2>
-    </div>
+    <Titulo id="funciona-titulo" texto={comoFunciona.titulo} class="titulo funciona__titulo entra" />
 
     <div class="funciona">
       <ol class="pasos">
         {comoFunciona.pasos.map((p, i) => (
-          <li class="paso reveal">
-            <div class="paso__top">
-              <span class="paso__icon"><Icon name={p.icono as 'celular' | 'carrito' | 'mensaje'} size={24} /></span>
-              <span class="mono paso__num">Paso {String(i + 1).padStart(2, '0')}</span>
+          <li class="paso">
+            <span class="paso__icon"><Icon name={p.icono as 'celular' | 'carrito' | 'mensaje'} size={22} /></span>
+            <div>
+              <h3 class="paso__titulo"><span class="paso__num">{String(i + 1).padStart(2, '0')}</span> {p.titulo}</h3>
+              <p>{p.texto}</p>
             </div>
-            <h3 class="panel-title">{p.titulo}</h3>
-            <p>{p.texto}</p>
           </li>
         ))}
       </ol>
 
-      <figure class="chat reveal">
+      <figure class="chat">
         <figcaption class="mono chat__cap">
           {comoFunciona.mensajeEjemplo.titulo}
           <span>{comoFunciona.mensajeEjemplo.origen}</span>
@@ -48,66 +45,58 @@ import pedido from '../assets/pedido-whatsapp.png';
 </section>
 
 <style>
+  /* Tres pasos compactos (una línea de título + texto) y la captura real del pedido. */
+  :global(.funciona__titulo) {
+    max-width: 18ch;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
   .funciona {
     display: grid;
-    gap: 24px;
+    gap: 28px;
   }
 
   .pasos {
+    position: relative;
     display: grid;
-    border: 1px solid var(--rule-strong);
+    gap: 20px;
   }
 
   .paso {
     display: grid;
-    gap: 12px;
-    padding: 20px;
-    background: var(--surface);
-  }
-
-  .paso + .paso {
-    border-top: 1px solid var(--rule-strong);
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    align-items: start;
   }
 
   .paso p {
-    color: var(--muted);
-  }
-
-  .paso__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
+    color: var(--suave);
   }
 
   .paso__icon {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius);
-    color: var(--accent);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--acento-linea);
+    border-radius: 50%;
+    background: var(--papel);
+    color: var(--acento-texto);
+  }
+
+  .paso__titulo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.15;
   }
 
   .paso__num {
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-
-  .paso:first-child {
-    background: var(--surface-inverse);
-    color: var(--text-inverse);
-  }
-
-  .paso:first-child p,
-  .paso:first-child .paso__num {
-    color: color-mix(in srgb, var(--text-inverse) 72%, transparent);
-  }
-
-  .paso:first-child .paso__icon {
-    border-color: color-mix(in srgb, var(--text-inverse) 30%, transparent);
-    color: var(--text-inverse);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    vertical-align: 0.3em;
+    color: var(--acento-texto);
   }
 
   .chat {
@@ -118,9 +107,9 @@ import pedido from '../assets/pedido-whatsapp.png';
   .chat__cap {
     display: flex;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-bottom: 1px solid var(--rule-strong);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
   }
 
   .chat__cap span {
@@ -128,18 +117,14 @@ import pedido from '../assets/pedido-whatsapp.png';
   }
 
   .chat__body {
-    padding: 24px 16px;
+    padding: 16px;
     background-color: var(--bg-alt);
-    background-image:
-      linear-gradient(var(--rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: 24px 24px;
   }
 
   .chat__body :global(.chat__img) {
     display: block;
     width: 100%;
-    max-width: 371px;
+    max-width: 320px;
     height: auto;
     margin-inline: auto;
     border: 1px solid var(--rule-strong);
@@ -147,22 +132,17 @@ import pedido from '../assets/pedido-whatsapp.png';
 
   @media (min-width: 900px) {
     .funciona {
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 3fr 2fr;
+      gap: 64px;
       align-items: start;
     }
 
     .pasos {
-      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
     }
 
-    .paso + .paso {
-      border-top: 0;
-      border-left: 1px solid var(--rule-strong);
-    }
-
-    .paso {
-      padding: 28px 24px;
-      align-content: start;
+    .paso__titulo {
+      font-size: 1.875rem;
     }
   }
 </style>

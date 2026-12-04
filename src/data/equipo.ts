@@ -2,6 +2,18 @@
 import type { ImageMetadata } from 'astro';
 import { contacto } from '../config/site';
 
+// Textos de /nosotros. El hero del inicio ya los presenta con la foto; acá va la versión completa.
+export const nosotros = {
+  hero: {
+    etiqueta: 'Nosotros',
+    titulo: 'Somos *Octavio* y Bianca.',
+    bajada: 'Hermanos, emprendedores y mendocinos. Hablás directo con quienes hacen el trabajo.',
+  },
+  equipoTitulo: 'Quiénes hacen el *trabajo*.',
+  aliadosTitulo: 'Red de profesionales aliados',
+  aliadosTexto: 'Cuando un proyecto lo necesita, sumamos profesionales de confianza.',
+};
+
 export type Integrante = {
   nombre: string;
   area: string; // etiqueta corta, en mayúsculas en la página

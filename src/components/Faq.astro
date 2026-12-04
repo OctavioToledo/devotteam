@@ -1,29 +1,28 @@
 ---
 import { faq as faqPaginas } from '../data/faq';
 import Icon from './Icon.astro';
+import Titulo from './v2/Titulo.astro';
 
 type Item = { pregunta: string; respuesta: string; link?: { href: string; texto: string } };
 
 interface Props {
   // Por defecto, las preguntas de /paginas-web.
   items?: Item[];
+  // Ya no se muestra (menos rótulos); queda por compatibilidad.
   etiqueta?: string;
+  // Admite *una palabra destacada*.
   titulo?: string;
 }
 
 const {
   items = faqPaginas as Item[],
-  etiqueta = 'Preguntas frecuentes',
-  titulo = 'Lo que nos preguntan antes de empezar.',
+  titulo = 'Lo que nos preguntan antes de *empezar*.',
 } = Astro.props;
 ---
 
-<section class="section section--alt" id="preguntas" aria-labelledby="faq-titulo">
+<section class="tono tono-papel" id="preguntas" aria-labelledby="faq-titulo">
   <div class="container faq">
-    <div class="section-head">
-      <p class="eyebrow reveal">{etiqueta}</p>
-      <h2 id="faq-titulo" class="display reveal">{titulo}</h2>
-    </div>
+    <Titulo id="faq-titulo" texto={titulo} class="titulo faq__titulo entra" />
 
     <div class="acordeon reveal" data-accordion>
       {items.map((f, i) => (
@@ -84,7 +83,7 @@ const {
 
   .q__btn :global(.q__icon) {
     flex: none;
-    color: var(--accent);
+    color: var(--acento-linea);
     transition: transform 0.2s ease;
   }
 
@@ -100,8 +99,12 @@ const {
 
   .q__panel {
     padding: 0 40px 20px 0;
-    color: var(--muted);
+    color: var(--suave);
     max-width: 70ch;
+  }
+
+  :global(.faq__titulo) {
+    margin-bottom: 32px;
   }
 
   @media (min-width: 900px) {

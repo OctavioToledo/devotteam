@@ -1,0 +1,91 @@
+---
+// Inicio: los tres grupos de servicios en una línea cada uno. El detalle está en /servicios.
+import { inicio } from '../../data/home';
+import { gruposVisibles } from '../../lib/servicios';
+import Titulo from './Titulo.astro';
+
+const grupos = gruposVisibles();
+---
+
+<section class="tono tono-papel lqh" id="que-hacemos-detalle" aria-labelledby="lqh-titulo">
+  <div class="container">
+    <Titulo id="lqh-titulo" texto={inicio.loQueHacemos.titulo} class="titulo entra" />
+
+    <ul class="lqh__grupos">
+      {grupos.map((g) => (
+        <li class="grupo entra">
+          <h3 class="grupo__nombre">
+            <a href={`/servicios#${g.ancla}`}>{g.nombre}</a>
+          </h3>
+          <p class="grupo__resumen">{g.resumen}</p>
+          <p class="grupo__servicios">{g.servicios.map((s) => s.nombre).join(' · ')}</p>
+        </li>
+      ))}
+    </ul>
+
+    <a href="/servicios" class="link-acento lqh__link">{inicio.loQueHacemos.link}</a>
+  </div>
+</section>
+
+<style>
+  .lqh__grupos {
+    display: grid;
+    margin-top: clamp(32px, 5vw, 56px);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .grupo {
+    display: grid;
+    gap: 6px;
+    padding-block: 24px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .grupo__nombre {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .grupo__nombre a {
+    text-decoration: none;
+  }
+
+  .grupo__nombre a:hover {
+    color: var(--acento-texto);
+  }
+
+  .grupo__nombre a::after {
+    content: ' →';
+    font-family: var(--font-sans);
+    font-size: 0.6em;
+    color: var(--acento-texto);
+  }
+
+  .grupo__resumen {
+    font-size: 1.125rem;
+  }
+
+  .grupo__servicios {
+    font-size: 0.9375rem;
+    color: var(--suave);
+  }
+
+  .lqh__link {
+    margin-top: 24px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 900px) {
+    .grupo {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 48px;
+      align-items: baseline;
+    }
+
+    .grupo__nombre {
+      grid-row: span 2;
+    }
+  }
+</style>

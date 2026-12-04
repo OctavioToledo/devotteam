@@ -3,20 +3,20 @@
 import { Picture } from 'astro:assets';
 import { ejemplos, ejemplosTexto } from '../data/ejemplos';
 import Icon from './Icon.astro';
+import Titulo from './v2/Titulo.astro';
 ---
 
 {ejemplos.length > 0 && (
-  <section class="section" id="ejemplos" aria-labelledby="ejemplos-titulo">
+  <section class="tono tono-plano" id="ejemplos" aria-labelledby="ejemplos-titulo">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow reveal">{ejemplosTexto.etiqueta}</p>
-        <h2 id="ejemplos-titulo" class="display reveal">{ejemplosTexto.titulo}</h2>
-        <p class="lead reveal">{ejemplosTexto.bajada}</p>
+      <div class="ejemplos__cabeza">
+        <Titulo id="ejemplos-titulo" texto={ejemplosTexto.titulo} class="titulo entra" />
+        <p class="lectura entra">{ejemplosTexto.bajada}</p>
       </div>
 
       <ul class="ejemplos">
         {ejemplos.map(({ texto, proyecto: p }) => (
-          <li class="ej reveal">
+          <li class="ej entra">
             <div class="ej__img">
               <span class="mono ej__rotulo">{ejemplosTexto.rotulo}</span>
               {p.capturas ? (
@@ -57,6 +57,12 @@ import Icon from './Icon.astro';
 )}
 
 <style>
+  .ejemplos__cabeza {
+    display: grid;
+    gap: 16px;
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
   .ejemplos {
     display: grid;
     gap: 16px;
@@ -66,6 +72,7 @@ import Icon from './Icon.astro';
     display: grid;
     grid-template-rows: auto 1fr;
     background: var(--surface);
+    color: var(--text);
     border: 1px solid var(--rule-strong);
   }
 

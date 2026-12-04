@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PaginaHero from '../components/PaginaHero.astro';
+import ServiciosDetalle from '../components/v2/ServiciosDetalle.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import { seoServicios } from '../config/site';
+import { servicios } from '../data/servicios';
+import { inicio } from '../data/home';
+import { listaServicios, serviciosVisibles } from '../lib/ld';
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const ld = [
+  listaServicios(Astro.site!, url, [
+    { nombre: servicios.diagnostico.nombre, descripcion: servicios.diagnostico.texto, url: new URL('/diagnostico', Astro.site).href },
+    ...serviciosVisibles().map((s) => ({
+      nombre: s.nombre,
+      descripcion: `${s.vinetas.join('. ')}.`,
+      ...(s.cta.tipo === 'pagina' ? { url: new URL(s.cta.href, Astro.site).href } : {}),
+    })),
+  ]),
+];
+const c = inicio.cierre;
+---
+
+<Base title={seoServicios.title} description={seoServicios.description} ld={ld}>
+  <Header cta="diagnostico" />
+  <main id="contenido">
+    <PaginaHero etiqueta={servicios.etiqueta} titulo={servicios.titulo} bajada={servicios.bajada} />
+    <ServiciosDetalle />
+    <CtaFinal titulo={c.titulo} boton={c.botonWhatsapp} botonDiagnostico={c.botonDiagnostico} />
+  </main>
+  <Footer />
+  <WaFlotante />
+</Base>

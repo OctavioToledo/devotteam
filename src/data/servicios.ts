@@ -16,12 +16,23 @@ export type Servicio = {
 
 export type GrupoServicios = {
   nombre: string;
+  // Ancla en /servicios (#vender-mas…) y una línea para el resumen del inicio.
+  ancla: string;
+  resumen: string;
   servicios: Servicio[];
 };
 
 export const servicios = {
   etiqueta: 'Servicios',
-  titulo: 'Lo que hacemos, según lo que tu negocio necesita.',
+  titulo: 'Lo que hacemos, según lo que tu negocio *necesita*.',
+  bajada: 'Todo empieza por un diagnóstico. Después elegimos, con vos, qué hacer primero.',
+
+  // Link interno a /paginas-web con el texto de posicionamiento.
+  linkPaginasWeb: {
+    antes: '¿Buscás solo tu catálogo? Mirá nuestras ',
+    texto: 'páginas web para emprendedores en Mendoza',
+    despues: '.',
+  },
 
   // Tarjeta destacada, antes de los grupos: la puerta de entrada.
   diagnostico: {
@@ -34,6 +45,8 @@ export const servicios = {
   grupos: [
     {
       nombre: 'Vender más',
+      ancla: 'vender-mas',
+      resumen: 'Que te encuentren, que te consulten y que te compren.',
       servicios: [
         {
           id: 'redes',
@@ -72,6 +85,8 @@ export const servicios = {
     },
     {
       nombre: 'Funcionar mejor',
+      ancla: 'funcionar-mejor',
+      resumen: 'Que el negocio por dentro acompañe lo que vendés.',
       servicios: [
         {
           id: 'procesos',
@@ -107,6 +122,8 @@ export const servicios = {
     },
     {
       nombre: 'Decidir con información',
+      ancla: 'decidir',
+      resumen: 'Sistemas y números para saber qué funciona.',
       servicios: [
         {
           id: 'sistemas',

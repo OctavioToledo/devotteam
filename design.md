@@ -1,3 +1,54 @@
+# Devott v2 — Planos con profundidad
+
+> Esta sección manda sobre la referencia de Baselayer que sigue abajo. Donde se contradicen, vale lo de acá.
+> Tokens en `src/styles/global.css` (bloque "Sistema visual v2"); piezas en `src/components/v2/`.
+
+## Paleta: navy, blanco y un acento
+- Solo **navy** (`#09234f`), **blanco** y el **acento naranja**. El azul eléctrico de Baselayer (`#384ce3`) ya no se usa en ningún lado.
+- `--acento` `#ff7a2e`: sobre plano/oscuro (botón principal, palabra destacada, marcas). Texto navy encima (5,92:1).
+- `--acento-tinta` `#b8430a`: texto con acento sobre papel claro (5,46:1). En tema oscuro, `#ff9a5c`.
+- `--acento-linea` `#e8590c`: líneas, nodos, subrayados y bordes. Nunca lleva texto.
+- El acento se usa poco: un botón principal por pantalla, una palabra por título, líneas del plano. Nada de fondos naranjas grandes.
+- Botón principal: `.btn--acento`. Botones secundarios: navy en claro, blanco en oscuro (`--btn-bg`).
+
+## Papel y plano
+- Las secciones alternan **papel** (`.tono .tono-papel`: para leer, fondo claro con grilla tenue) y **plano** (`.tono .tono-plano`: para impactar, navy con grilla).
+- En tema oscuro el papel es `#1f3156` y el plano `#040a17`: la diferencia tiene que notarse.
+- Dentro de cada tono usar `--suave` para texto secundario y `--acento-texto` para el acento: cambian solos según el tono.
+- Tema claro por defecto, aunque el sistema esté en oscuro. El selector guarda la elección (`devott-tema`).
+
+## Tipografía
+- H1 del inicio grande (`--text-mega`); títulos de sección `.titulo` (Cormorant 600, ~4rem).
+- **Una palabra destacada por título**, en cursiva real y con el acento. En los datos se marca con asteriscos: `'Hacemos *crecer* negocios.'` (`Titulo.astro`, `lib/titulo.ts`). Para `<title>` y schema.org, `sinMarcas()`.
+- La cursiva real (Cormorant italic) se precarga junto con las otras fuentes de la primera pantalla: CLS 0.
+- Mono (IBM Plex Mono) solo para: cotas, números de etapa o paso, botones, chips y la etiqueta del hero. **Sin eyebrow arriba de cada título.**
+- Numeración (01, 02…) solo en secuencias reales: las cinco etapas del método y los pasos de trabajo.
+
+## Piezas
+- **Hoja** (`Hoja.astro`): cara con sombra suave, una segunda hoja desplazada detrás y marcas `+` en las esquinas. Como mucho una por sección.
+- **Plano del método** (`PlanoMetodo.astro`): escalera que sube en escritorio, riel vertical en celular. La línea se dibuja sola al entrar en pantalla; el texto es HTML.
+- **Capas de la foto** (`HeroInicio.astro`): foto sobre hojas de grilla desplazadas, con notas de plano (punto, línea y rótulo) que señalan a cada persona.
+- **Marco de celular** (`MarcoCelular.astro`): captura en marco, sobre una hoja desplazada.
+- **Cotas y marcas `+`**: detalles de plano, en `--acento-linea` o blanco translúcido. Nunca más de dos por sección.
+- **Menos cajas**: listas con reglas finas en lugar de tarjetas; desplegables (`details`) para el detalle que no todos leen.
+- **Carruseles** solo en celular y para listas largas de tarjetas (Trabajos, Planes): scroll con imán, se asoma la tarjeta siguiente, se puede usar con el teclado. En escritorio, grilla.
+
+## Movimiento
+- Sutil y con un propósito: el plano que se dibuja (`.dibuja`, `.traza`), la entrada suave de los títulos (`.entra`), una sola vez.
+- Todo con CSS + un IntersectionObserver (`scripts/main.ts`). Sin librerías.
+- `prefers-reduced-motion`: todo aparece quieto y completo.
+
+## Header y avisos
+- El header es transparente solo arriba de todo; apenas se scrollea toma fondo sólido.
+- Aviso de cookies en celular: franja compacta abajo (menos de 150 px). «Aceptar» y «Rechazar» con el mismo peso visual.
+
+## Medidas que hay que sostener
+- Inicio: ~6.200 px en celular, ~330 palabras. `/paginas-web`: ~9.800 px en celular.
+- Lighthouse en celular: Performance ≥ 95, Accesibilidad 100, SEO 100, CLS 0. El LCP del inicio es la foto del hero (carga `eager`).
+- JavaScript nuevo del sistema visual: menos de 5 KB.
+
+---
+
 # Baselayer — Style Reference
 > Baselayer — electric ledger in midnight. Treat the interface as an institutional document opened onto a luminous risk-analysis console.
 

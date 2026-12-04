@@ -1,0 +1,270 @@
+---
+// Hero del inicio: la foto de Octavio y Bianca sobre hojas de plano superpuestas,
+// con notas de plano que señalan a cada uno.
+import { Picture } from 'astro:assets';
+import { inicio } from '../../data/home';
+import { fotoEquipo } from '../../data/equipo';
+import Titulo from './Titulo.astro';
+import DiagLink from '../DiagLink.astro';
+import WaLink from '../WaLink.astro';
+
+const h = inicio.hero;
+// Dónde está cada persona en la foto (fracciones de ancho y alto), y dónde va su nota.
+const notas = [
+  { ...h.notas[0], px: 0.2, py: 0.46, lado: 'izq' },
+  { ...h.notas[1], px: 0.86, py: 0.52, lado: 'der' },
+];
+---
+
+<section class="hero tono-plano" id="inicio" data-hero aria-labelledby="hero-titulo">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__etiqueta">{h.etiqueta}</p>
+      <Titulo as="h1" id="hero-titulo" texto={h.titulo} class="hero__h1" />
+      <p class="hero__bajada">{h.bajada}</p>
+      <div class="hero__botones">
+        <DiagLink origen="hero" class="btn btn--acento">{h.boton}</DiagLink>
+        <WaLink origen="hero" class="link-acento hero__wa" icono={false}>{h.whatsapp}</WaLink>
+      </div>
+    </div>
+
+    {fotoEquipo.src && (
+      <figure class="capas">
+        <span class="capas__hoja capas__hoja--1" aria-hidden="true"></span>
+        <span class="capas__hoja capas__hoja--2" aria-hidden="true"></span>
+        <div class="capas__foto">
+          <Picture
+            src={fotoEquipo.src}
+            formats={['avif', 'webp']}
+            widths={[320, 480, 640, 800]}
+            sizes="(min-width: 900px) 34vw, 72vw"
+            alt={fotoEquipo.alt}
+            loading="eager"
+          />
+          {notas.map((n) => (
+            <span
+              class:list={['nota', `nota--${n.lado}`]}
+              style={`--px:${n.px * 100}%; --py:${n.py * 100}%`}
+              aria-hidden="true"
+            >
+              <span class="nota__punto"></span>
+              <span class="nota__linea"></span>
+              <span class="nota__txt"><strong>{n.nombre}</strong><span class="nota__rol">{n.rol}</span></span>
+            </span>
+          ))}
+        </div>
+        <figcaption class="sr-only">{fotoEquipo.pie}</figcaption>
+        <span class="capas__marca capas__marca--a" aria-hidden="true">+</span>
+        <span class="capas__marca capas__marca--b" aria-hidden="true">+</span>
+      </figure>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + 28px);
+    padding-bottom: clamp(56px, 8vw, 112px);
+    overflow: hidden;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 48px;
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: 18px;
+    align-content: center;
+  }
+
+  .hero__etiqueta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  :global(.hero__h1) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-mega);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    max-width: 11ch;
+  }
+
+  :global(.hero__h1 em) {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--acento);
+  }
+
+  .hero__bajada {
+    max-width: 40ch;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--suave);
+  }
+
+  .hero__botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    margin-top: 4px;
+  }
+
+  .hero__botones :global(.btn) {
+    min-width: min(100%, 260px);
+  }
+
+  :global(.hero__wa) {
+    font-size: 0.9375rem;
+  }
+
+  /* Capas */
+  .capas {
+    position: relative;
+    justify-self: center;
+    width: min(76%, 340px);
+    margin: 8px 0 18px;
+  }
+
+  .capas__hoja {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.06);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .capas__hoja--1 { transform: translate(-18px, -18px); }
+  .capas__hoja--2 { transform: translate(16px, 14px); background-color: rgba(4, 10, 23, 0.5); }
+
+  .capas__foto {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
+  }
+
+  .capas__foto :global(picture),
+  .capas__foto :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .capas__marca {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    line-height: 1;
+    color: var(--acento);
+  }
+
+  .capas__marca--a { top: -28px; left: -28px; }
+  .capas__marca--b { bottom: -24px; right: -26px; }
+
+  /* Notas de plano: punto sobre la persona, línea y rótulo */
+  .nota {
+    position: absolute;
+    left: var(--px);
+    top: var(--py);
+    display: flex;
+    align-items: center;
+    transform: translateY(-50%);
+  }
+
+  .nota__punto {
+    width: 10px;
+    height: 10px;
+    margin: -5px;
+    border: 2px solid var(--acento);
+    border-radius: 50%;
+    background: #09234f;
+    flex: none;
+  }
+
+  .nota__linea {
+    width: 28px;
+    height: 0;
+    border-top: 1px solid var(--acento);
+    flex: none;
+  }
+
+  .nota__txt {
+    display: grid;
+    padding: 6px 9px;
+    background: #09234f;
+    border: 1px solid var(--acento);
+    color: #ffffff;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .nota__txt strong {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .nota--izq {
+    flex-direction: row-reverse;
+    transform: translate(-100%, -50%);
+  }
+
+  .nota--izq .nota__punto { order: -1; }
+
+  /* En celular, solo el nombre: el rol no entra al costado de la foto */
+  .nota__rol {
+    display: none;
+  }
+
+  .nota__linea {
+    width: 18px;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-top: calc(var(--header-h) + 56px);
+    }
+
+    /* Dos columnas iguales: la foto queda centrada en la suya, con lugar a los costados para las notas. */
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 56px;
+    }
+
+    .capas {
+      width: min(100%, 340px);
+      margin: 24px 0;
+    }
+
+    .nota__txt {
+      width: 128px;
+      font-size: 0.8125rem;
+      white-space: normal;
+    }
+
+    .nota__rol {
+      display: inline;
+    }
+
+    .nota__linea {
+      width: 32px;
+    }
+  }
+</style>

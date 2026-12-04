@@ -3,17 +3,16 @@
 
 :root {
   --navy: #09234f;
-  --registry: #384ce3;
   --teal: #1888a2;
   --paper: #ffffff;
   --ink: #000000;
   --carbon: #121012;
-  --gradient-ledger: linear-gradient(90deg, #09234f 0%, #384ce3 100%);
+  --gradient-ledger: linear-gradient(90deg, #09234f 0%, #163a7a 100%);
 
   /* Tema claro (por defecto) */
   --bg: #ffffff;
   --bg-alt: #eff5f0;
-  --bg-sky: #c4f0ff;
+  --bg-sky: #e8edf5;
   --surface: #ffffff;
   --surface-inverse: #121012;
   --text: #000000;
@@ -21,13 +20,13 @@
   --muted: #595959;
   --rule: #e5e5e5;
   --rule-strong: #ced3dc;
-  --accent: #384ce3;
-  --accent-text: #2a3cc9;
+  --accent: #b8430a;
+  --accent-text: #b8430a;
   --btn-bg: #09234f;
   --btn-fg: #ffffff;
-  --btn-bg-hover: #384ce3;
+  --btn-bg-hover: #163a7a;
   --header-bg: rgba(255, 255, 255, 0.97);
-  --focus: #384ce3;
+  --focus: #09234f;
 
   --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -58,13 +57,13 @@
     --muted: #a3adbf;
     --rule: #1b2943;
     --rule-strong: #2b3c5e;
-    --accent: #8b9bff;
-    --accent-text: #a9b5ff;
-    --btn-bg: #384ce3;
-    --btn-fg: #ffffff;
-    --btn-bg-hover: #4d5ff0;
+    --accent: #ff9a5c;
+    --accent-text: #ff9a5c;
+    --btn-bg: #f2f4f8;
+    --btn-fg: #09234f;
+    --btn-bg-hover: #ffffff;
     --header-bg: rgba(6, 13, 26, 0.97);
-    --focus: #a9b5ff;
+    --focus: #ffb48a;
     color-scheme: dark;
   }
 }
@@ -80,13 +79,13 @@
   --muted: #a3adbf;
   --rule: #1b2943;
   --rule-strong: #2b3c5e;
-  --accent: #8b9bff;
-  --accent-text: #a9b5ff;
-  --btn-bg: #384ce3;
-  --btn-fg: #ffffff;
-  --btn-bg-hover: #4d5ff0;
+  --accent: #ff9a5c;
+  --accent-text: #ff9a5c;
+  --btn-bg: #f2f4f8;
+  --btn-fg: #09234f;
+  --btn-bg-hover: #ffffff;
   --header-bg: rgba(6, 13, 26, 0.97);
-  --focus: #a9b5ff;
+  --focus: #ffb48a;
   color-scheme: dark;
 }
 
@@ -337,7 +336,7 @@ button {
 }
 
 .btn--light:hover {
-  background: #c4f0ff;
+  background: #e8edf5;
 }
 
 .btn--ghost-light {
@@ -386,8 +385,8 @@ button {
   position: relative;
   background-color: #09234f;
   background-image:
-    linear-gradient(rgba(56, 76, 227, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 76, 227, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
     linear-gradient(180deg, #071a3c 0%, #09234f 55%, #112d6e 100%);
   background-size:
     48px 48px,
@@ -415,7 +414,7 @@ button {
 .plan--destacado {
   background: var(--gradient-ledger);
   color: #ffffff;
-  border-color: #384ce3;
+  border-color: #09234f;
 }
 
 .plan__badge {
@@ -469,7 +468,7 @@ button {
 }
 
 .plan--destacado .plan__list svg {
-  color: #c4f0ff;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .plan__plazo {
@@ -549,5 +548,241 @@ button {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Sistema visual v2: planos en capas (ver design.md → "Planos con profundidad")
+   ========================================================================== */
+
+:root {
+  /* Acento naranja. --acento: sobre plano/oscuro · --acento-tinta: texto sobre papel claro ·
+     --acento-linea: líneas, nodos y bordes (no lleva texto). */
+  --acento: #ff7a2e;
+  --acento-tinta: #b8430a;
+  --acento-linea: #e8590c;
+  --acento-texto: var(--acento-tinta);
+
+  /* Tonos de sección */
+  --papel: #ffffff;
+  --papel-grilla: rgba(9, 35, 79, 0.05);
+  --papel-texto: #000000;
+  --papel-suave: #3d4656;
+  --plano: #09234f;
+  --plano-fondo: linear-gradient(180deg, #071a3c 0%, #09234f 60%, #102a66 100%);
+  --plano-grilla: rgba(255, 255, 255, 0.07);
+  --plano-texto: #ffffff;
+  --plano-suave: rgba(255, 255, 255, 0.86);
+
+  /* Capas */
+  --hoja: #ffffff;
+  --hoja-borde: #ced3dc;
+  --hoja-sombra: 0 1px 0 rgba(9, 35, 79, 0.06), 0 24px 48px -24px rgba(9, 35, 79, 0.45);
+  --hoja-capa: #e6ecf7;
+
+  --text-mega: clamp(3.1rem, 1.6rem + 6.6vw, 7.75rem);
+  --lectura: 60ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --acento-tinta: #ff9a5c;
+    --papel: #1f3156;
+    --papel-grilla: rgba(255, 255, 255, 0.06);
+    --papel-texto: #f2f4f8;
+    --papel-suave: #ccd4e2;
+    --plano: #040a17;
+    --plano-fondo: linear-gradient(180deg, #03070f 0%, #040a17 60%, #071330 100%);
+    --plano-grilla: rgba(255, 255, 255, 0.045);
+    --hoja: #2a3f69;
+    --hoja-borde: #4a5d8c;
+    --hoja-sombra: 0 1px 0 rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+    --hoja-capa: #16264a;
+  }
+}
+
+:root[data-theme='dark'] {
+  --acento-tinta: #ff9a5c;
+  --papel: #1f3156;
+  --papel-grilla: rgba(255, 255, 255, 0.06);
+  --papel-texto: #f2f4f8;
+  --papel-suave: #ccd4e2;
+  --plano: #040a17;
+  --plano-fondo: linear-gradient(180deg, #03070f 0%, #040a17 60%, #071330 100%);
+  --plano-grilla: rgba(255, 255, 255, 0.045);
+  --hoja: #2a3f69;
+  --hoja-borde: #4a5d8c;
+  --hoja-sombra: 0 1px 0 rgba(0, 0, 0, 0.3), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+  --hoja-capa: #16264a;
+}
+
+/* Secciones: papel (para leer) y plano (para impactar) se alternan. */
+.tono {
+  position: relative;
+  padding-block: clamp(64px, 10vw, 144px);
+}
+
+.tono-papel,
+.tono-plano {
+  position: relative;
+}
+
+.tono-papel {
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--papel-grilla) 1px, transparent 1px),
+    linear-gradient(90deg, var(--papel-grilla) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--papel-texto);
+  --suave: var(--papel-suave);
+  --acento-texto: var(--acento-tinta);
+}
+
+.tono-plano {
+  background-color: var(--plano);
+  background-image:
+    linear-gradient(var(--plano-grilla) 1px, transparent 1px),
+    linear-gradient(90deg, var(--plano-grilla) 1px, transparent 1px),
+    var(--plano-fondo);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  color: var(--plano-texto);
+  --suave: var(--plano-suave);
+  --acento-texto: var(--acento);
+  --focus: #ffb48a;
+}
+
+/* Título de sección v2: grande, con una palabra destacada (Titulo.astro) */
+.titulo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 1.7rem + 3vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.titulo em,
+.acento-em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--acento-texto);
+}
+
+.lectura {
+  max-width: var(--lectura);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--suave, var(--muted));
+}
+
+/* Botón principal con el acento (texto navy: AA con dorado y naranja) */
+.btn--acento {
+  background: var(--acento);
+  color: #09234f;
+  font-weight: 600;
+}
+
+.btn--acento:hover {
+  background: color-mix(in srgb, var(--acento) 82%, #ffffff);
+}
+
+.link-acento {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--acento-linea);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.link-acento:hover {
+  color: var(--acento-texto);
+}
+
+/* Marcas de registro "+" en las esquinas de una pieza */
+.marcas {
+  position: relative;
+}
+
+.marcas::before,
+.marcas::after {
+  content: '+';
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--acento-linea);
+  pointer-events: none;
+}
+
+.marcas::before { top: -9px; left: -6px; }
+.marcas::after { bottom: -9px; right: -6px; }
+
+/* Entrada suave de sección (una sola vez) */
+.entra {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.entra.is-visible,
+.no-js .entra {
+  opacity: 1;
+  transform: none;
+}
+
+/* Líneas de plano que se dibujan solas: usar pathLength="1" en el SVG */
+.dibuja path,
+.dibuja line,
+.dibuja polyline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.dibuja.is-visible path,
+.dibuja.is-visible line,
+.dibuja.is-visible polyline,
+.no-js .dibuja path,
+.no-js .dibuja line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Trazo recto que se dibuja solo (más robusto que un <line> SVG). Va dentro de un .dibuja o lleva .dibuja él mismo. */
+.traza {
+  display: block;
+  background: var(--acento-linea);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.traza--v {
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+
+.dibuja.is-visible .traza,
+.traza.dibuja.is-visible,
+.no-js .traza {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traza {
+    transform: none;
+  }
+
+  .entra {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dibuja path,
+  .dibuja line,
+  .dibuja polyline {
+    stroke-dashoffset: 0;
   }
 }

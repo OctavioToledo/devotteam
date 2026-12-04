@@ -1,0 +1,72 @@
+---
+// Captura de celular dentro de un marco, apoyada sobre una hoja desplazada (capas del sistema de planos).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+}
+
+const { src, alt, class: className } = Astro.props;
+---
+
+<figure class:list={['celu', className]}>
+  <span class="celu__capa" aria-hidden="true"></span>
+  <div class="celu__marco">
+    <Picture src={src} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="(min-width: 900px) 260px, 56vw" alt={alt} loading="lazy" />
+  </div>
+  <span class="celu__marca celu__marca--a" aria-hidden="true">+</span>
+  <span class="celu__marca celu__marca--b" aria-hidden="true">+</span>
+</figure>
+
+<style>
+  .celu {
+    position: relative;
+    width: min(56vw, 260px);
+    margin: 0 18px 18px 0;
+  }
+
+  .celu__capa {
+    position: absolute;
+    inset: 0;
+    transform: translate(18px, 18px);
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    background-image:
+      linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, currentColor 10%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border-radius: 30px;
+  }
+
+  .celu__marco {
+    position: relative;
+    padding: 8px;
+    background: #050b18;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+  }
+
+  .celu__marco :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 844;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 22px;
+  }
+
+  .celu__marca {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    line-height: 1;
+    color: var(--acento);
+  }
+
+  .celu__marca--a { top: -22px; left: -18px; }
+  .celu__marca--b { bottom: -30px; right: -30px; }
+</style>

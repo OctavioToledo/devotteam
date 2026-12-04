@@ -1,4 +1,5 @@
-// Textos editables de la página. Cambiar acá no requiere tocar componentes.
+// Textos editables de /paginas-web. Cambiar acá no requiere tocar componentes.
+// Los *asteriscos* marcan la palabra destacada de un título (cursiva y acento).
 
 export const hero = {
   etiqueta: 'Páginas web para emprendedores en Mendoza',
@@ -24,7 +25,7 @@ export const problema = {
 
 export const comoFunciona = {
   etiqueta: 'Cómo funciona',
-  titulo: 'Del celular de tu cliente a tu WhatsApp, en tres pasos.',
+  titulo: 'Del celular de tu cliente a tu *WhatsApp*, en tres pasos.',
   pasos: [
     { icono: 'celular', titulo: 'Entra y mira', texto: 'Tu cliente entra desde el celular y ve tus productos con foto, descripción y precio.' },
     { icono: 'carrito', titulo: 'Arma su pedido', texto: 'Elige productos y cantidades en el carrito y ve el total al instante.' },
@@ -40,7 +41,7 @@ export const comoFunciona = {
 
 export const trabajos = {
   etiqueta: 'Trabajos',
-  titulo: 'Páginas funcionando, no maquetas.',
+  titulo: 'Páginas *funcionando*, no maquetas.',
   bajada: 'Abrí cada demo en tu celular, armá un pedido y mirá cómo llega a WhatsApp.',
 };
 
@@ -56,7 +57,7 @@ export const modelos = {
 
 export const incluye = {
   etiqueta: 'Qué incluye tu página',
-  titulo: 'Todo lo necesario para recibir pedidos desde el primer día.',
+  titulo: 'Todo lo necesario para recibir pedidos desde el *primer día*.',
   items: [
     { titulo: 'Portada', texto: 'Tu logo, una imagen principal y el mensaje que te define.' },
     { titulo: 'Quiénes somos', texto: 'Una sección con tu historia y tu ubicación.' },
@@ -78,7 +79,7 @@ export const incluye = {
 
 export const planes = {
   etiqueta: 'Planes',
-  titulo: 'Tres formas de empezar.',
+  titulo: 'Tres formas de *empezar*.',
   items: [
     {
       nombre: 'Esencial',
@@ -107,7 +108,7 @@ export const planes = {
 
 export const proceso = {
   etiqueta: 'Cómo trabajamos',
-  titulo: 'Un proceso claro, sin sorpresas.',
+  titulo: 'Un proceso claro, sin *sorpresas*.',
   pasos: [
     { titulo: 'Charla inicial', texto: 'Nos contás qué vendés y cómo vendés hoy. Sin costo y sin compromiso.' },
     { titulo: 'Elegís modelo y colores', texto: 'Probás los modelos y definís la paleta, o usamos los colores de tu marca.' },

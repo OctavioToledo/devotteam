@@ -1,69 +1,92 @@
 ---
+// Trabajos + modelos de la librería, en una sola sección.
+// Celular: carrusel deslizable de a una tarjeta. Escritorio: grilla de tres.
+// Las tarjetas de proyectos que están en modelos.ts llevan "Modelo disponible", su estilo, para qué rubro sirve
+// y el botón "Quiero este modelo". "Qué necesitaba / qué hicimos" va en un desplegable.
 import { Picture } from 'astro:assets';
-import { trabajos } from '../data/paginas-web';
+import { trabajos, modelos as textoModelos } from '../data/paginas-web';
+import { modelos } from '../data/modelos';
 import { proyectos, estadoEtiqueta } from '../data/proyectos';
+import { mensajes } from '../config/site';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
+import Titulo from './v2/Titulo.astro';
 
-const lista = proyectos.filter((p) => p.enTrabajos);
+const lista = proyectos
+  .filter((p) => p.enTrabajos)
+  .map((p) => ({ ...p, modelo: modelos.find((m) => m.proyecto === p.nombre) }));
 ---
 
-<section class="section" id="trabajos" aria-labelledby="trabajos-titulo">
+<section class="tono tono-papel" id="trabajos" aria-labelledby="trabajos-titulo">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow reveal">{trabajos.etiqueta}</p>
-      <h2 id="trabajos-titulo" class="display reveal">{trabajos.titulo}</h2>
-      <p class="lead reveal">{trabajos.bajada}</p>
+    <div class="trabajos__cabeza">
+      <Titulo id="trabajos-titulo" texto={trabajos.titulo} class="titulo entra" />
+      <div class="trabajos__bajada" id="modelos">
+        <p class="trabajos__lema">{textoModelos.titulo}</p>
+        <p class="lectura">{textoModelos.bajada}</p>
+        <p class="trabajos__rubros">
+          {textoModelos.rubros.join(' · ')}. {textoModelos.rubrosFrase}
+        </p>
+      </div>
     </div>
 
-    <ul class="trabajos">
+    <p class="trabajos__ayuda" aria-hidden="true">Deslizá para ver los {lista.length} trabajos →</p>
+
+    <ul class="trabajos" tabindex="0" aria-label={`Trabajos: ${lista.length} páginas`}>
       {lista.map((p) => (
-        <li class="trabajo reveal">
+        <li class="trabajo">
           <div class="trabajo__img">
+            {p.modelo && <span class="trabajo__modelo">Modelo disponible</span>}
             {p.capturas ? (
               <Picture
                 src={p.capturas.mobile}
                 formats={['avif', 'webp']}
-                widths={[320, 480, 640]}
-                sizes="(min-width: 900px) 280px, (min-width: 600px) 45vw, 90vw"
+                widths={[240, 360, 480]}
+                sizes="(min-width: 900px) 220px, 56vw"
                 alt={`Captura de la página de ${p.nombre} en el celular`}
                 loading="lazy"
               />
             ) : (
-              <div class="trabajo__wip mono" aria-hidden="true">
-                <span>+</span>
-                Capturas próximamente
-              </div>
+              <div class="trabajo__wip" aria-hidden="true">+</div>
             )}
           </div>
 
           <div class="trabajo__body">
-            <div class="trabajo__head">
-              <span class:list={['mono', 'estado', `estado--${p.estado}`]}>{estadoEtiqueta[p.estado]}</span>
-              <h3 class="trabajo__name">{p.nombre}</h3>
-              <p class="mono trabajo__rubro">{p.rubro}</p>
-            </div>
+            <span class:list={['estado', `estado--${p.estado}`]}>{estadoEtiqueta[p.estado]}</span>
+            <h3 class="trabajo__nombre">{p.nombre}</h3>
+            <p class="trabajo__rubro">{p.rubro}</p>
+            {p.modelo && (
+              <p class="trabajo__ideal">
+                <strong>Ideal para:</strong> {p.modelo.idealPara}
+              </p>
+            )}
 
-            <dl class="trabajo__dl">
-              <div>
-                <dt class="mono">Qué necesitaba</dt>
+            <details class="trabajo__mas">
+              <summary>Qué necesitaba y qué hicimos</summary>
+              <dl>
+                <dt>Qué necesitaba</dt>
                 <dd>{p.necesidad}</dd>
-              </div>
-              <div>
-                <dt class="mono">Qué hicimos</dt>
+                <dt>Qué hicimos</dt>
                 <dd>{p.solucion}</dd>
-              </div>
-            </dl>
-
-            <ul class="trabajo__tags" aria-label="Funciones">
-              {p.funciones.map((f) => <li class="chip">{f}</li>)}
-            </ul>
+                {p.modelo && (
+                  <>
+                    <dt>Estilo</dt>
+                    <dd>{p.modelo.estilo}</dd>
+                    <dt>Funciones destacadas</dt>
+                    <dd>{p.modelo.funciones}</dd>
+                  </>
+                )}
+              </dl>
+              <ul class="trabajo__tags" aria-label="Funciones">
+                {p.funciones.map((f) => <li class="chip">{f}</li>)}
+              </ul>
+            </details>
 
             <div class="trabajo__cta">
               {p.demo ? (
                 <a href={p.demo} target="_blank" rel="noopener" class="btn btn--primary" data-demo={p.nombre}>
                   {p.estado === 'en-linea' ? 'Visitar el sitio' : 'Ver demo en vivo'} <Icon name="externo" />
-                  <span class="sr-only">(se abre en una pestaña nueva)</span>
+                  <span class="sr-only">de {p.nombre} (se abre en una pestaña nueva)</span>
                 </a>
               ) : p.estado === 'en-desarrollo' ? (
                 <span class="trabajo__nota">Todavía no tiene demo pública.</span>
@@ -77,81 +100,157 @@ const lista = proyectos.filter((p) => p.enTrabajos);
                   Pedí la demo
                 </WaLink>
               )}
+              {p.modelo && (
+                <WaLink
+                  origen="modelo"
+                  detalle={p.modelo.nombre}
+                  mensaje={mensajes.modelo(p.modelo.nombre)}
+                  class="link-acento trabajo__quiero"
+                  icono={false}
+                >
+                  Quiero este modelo
+                </WaLink>
+              )}
             </div>
           </div>
         </li>
       ))}
     </ul>
+
+    <p class="trabajos__prueba">
+      <Icon name="celular" size={22} />
+      <span>{trabajos.bajada}</span>
+    </p>
   </div>
 </section>
 
 <style>
+  .trabajos__cabeza {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .trabajos__bajada {
+    display: grid;
+    gap: 10px;
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+
+  .trabajos__lema {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--acento-texto);
+  }
+
+  .trabajos__rubros {
+    font-size: 0.9375rem;
+    color: var(--suave);
+  }
+
+  .trabajos__ayuda {
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    color: var(--suave);
+  }
+
+  /* Carrusel: scroll horizontal con imán, de a una tarjeta (se asoma la siguiente). */
   .trabajos {
     display: grid;
-    gap: 24px;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+
+  .trabajos:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 
   .trabajo {
+    /* relative: los textos .sr-only (absolutos) quedan dentro del carrusel y no ensanchan la página */
+    position: relative;
     display: grid;
-    border: 1px solid var(--rule-strong);
+    grid-template-rows: auto 1fr;
+    scroll-snap-align: start;
     background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--rule-strong);
   }
 
   .trabajo__img {
+    position: relative;
     display: grid;
     place-items: end center;
-    height: 300px;
-    padding: 24px 24px 0;
+    height: 220px;
+    padding: 20px 20px 0;
     overflow: hidden;
     background-color: var(--bg-sky);
     background-image:
-      linear-gradient(color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px);
-    background-size: 28px 28px;
+      linear-gradient(color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--accent) 16%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
     border-bottom: 1px solid var(--rule-strong);
   }
 
   .trabajo__img :global(img) {
-    width: 220px;
-    height: 276px;
+    width: 160px;
+    height: 200px;
     object-fit: cover;
     object-position: top;
     border: 1px solid var(--rule-strong);
     border-bottom: 0;
-    border-radius: var(--radius) var(--radius) 0 0;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .trabajo__modelo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 5px 9px;
+    background: var(--acento);
+    color: #09234f;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
   }
 
   .trabajo__wip {
     align-self: center;
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-
-  .trabajo__wip span {
+    font-family: var(--font-mono);
     font-size: 2rem;
     color: var(--accent);
   }
 
   .trabajo__body {
     display: grid;
+    grid-template-rows: auto auto auto auto 1fr auto;
     align-content: start;
-    gap: 20px;
-    padding: 20px;
-  }
-
-  .trabajo__head {
-    display: grid;
     gap: 6px;
+    padding: 18px;
   }
 
   .estado {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
     color: var(--muted);
   }
 
@@ -165,41 +264,87 @@ const lista = proyectos.filter((p) => p.enTrabajos);
   .estado--modelo::before { background: var(--accent); }
   .estado--en-desarrollo::before { background: #d39500; }
 
-  .trabajo__name {
+  .trabajo__nombre {
     font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 500;
+    font-size: 1.875rem;
+    font-weight: 600;
     line-height: 1.05;
   }
 
   .trabajo__rubro {
-    font-size: 0.8125rem;
-    color: var(--accent-text);
-  }
-
-  .trabajo__dl {
-    display: grid;
-    gap: 14px;
-  }
-
-  .trabajo__dl dt {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: var(--muted);
-    margin-bottom: 4px;
+  }
+
+  .trabajo__ideal {
+    font-size: 0.9375rem;
+  }
+
+  .trabajo__mas {
+    align-self: start;
+    margin-top: 6px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .trabajo__mas summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .trabajo__mas summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .trabajo__mas summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+
+  .trabajo__mas[open] summary::after {
+    content: '−';
+  }
+
+  .trabajo__mas dl {
+    display: grid;
+    gap: 2px;
+    font-size: 0.9375rem;
+  }
+
+  .trabajo__mas dt {
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .trabajo__mas dd {
+    margin: 0;
+    color: var(--muted);
   }
 
   .trabajo__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    margin: 12px 0 4px;
   }
 
   .trabajo__cta {
-    padding-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    padding-top: 10px;
   }
 
   .trabajo__cta .btn {
-    width: 100%;
+    min-height: 48px;
   }
 
   .trabajo__nota {
@@ -207,30 +352,39 @@ const lista = proyectos.filter((p) => p.enTrabajos);
     color: var(--muted);
   }
 
+  :global(.trabajo__quiero) {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .trabajos__prueba {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 0.9375rem;
+    color: var(--suave);
+  }
+
   @media (min-width: 900px) {
+    .trabajos__cabeza {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      column-gap: 56px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .trabajos__ayuda {
+      display: none;
+    }
+
     .trabajos {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .trabajo {
-      grid-template-columns: 260px 1fr;
-    }
-
-    .trabajo__img {
-      height: auto;
-      min-height: 100%;
-      border-bottom: 0;
-      border-right: 1px solid var(--rule-strong);
-      place-items: end center;
-    }
-
-    .trabajo__img :global(img) {
-      width: 200px;
-      height: 360px;
-    }
-
-    .trabajo__cta .btn {
-      width: auto;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
     }
   }
 </style>

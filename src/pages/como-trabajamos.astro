@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PaginaHero from '../components/PaginaHero.astro';
+import ComoTrabajamosPartes from '../components/v2/ComoTrabajamosPartes.astro';
+import MetodoEtapas from '../components/v2/MetodoEtapas.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import { seoComoTrabajamos } from '../config/site';
+import { comoTrabajamos as ct } from '../data/como-trabajamos';
+import { faqHomePublicadas } from '../data/faq-home';
+import { inicio } from '../data/home';
+import { faqPage } from '../lib/ld';
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const ld = [faqPage(url, faqHomePublicadas)];
+const c = inicio.cierre;
+---
+
+<Base title={seoComoTrabajamos.title} description={seoComoTrabajamos.description} ld={ld}>
+  <Header cta="diagnostico" />
+  <main id="contenido">
+    <PaginaHero etiqueta={ct.hero.etiqueta} titulo={ct.hero.titulo} bajada={ct.hero.bajada} />
+    <ComoTrabajamosPartes parte="problema" />
+    <MetodoEtapas />
+    <ComoTrabajamosPartes parte="pilares" />
+    <ComoTrabajamosPartes parte="pasos" />
+    <Faq items={faqHomePublicadas} titulo={ct.preguntas.titulo} />
+    <CtaFinal titulo={c.titulo} boton={c.botonWhatsapp} botonDiagnostico={c.botonDiagnostico} />
+  </main>
+  <Footer />
+  <WaFlotante />
+</Base>

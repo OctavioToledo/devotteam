@@ -41,7 +41,7 @@ document.addEventListener('click', (e) => {
 });
 
 // Animaciones de entrada.
-const reveals = document.querySelectorAll('.reveal');
+const reveals = document.querySelectorAll('.reveal, .entra, .dibuja');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver(
     (entries) => {

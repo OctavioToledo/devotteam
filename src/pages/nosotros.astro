@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PaginaHero from '../components/PaginaHero.astro';
+import Equipo from '../components/v2/Equipo.astro';
+import Testimonios from '../components/Testimonios.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import { seoNosotros } from '../config/site';
+import { nosotros } from '../data/equipo';
+import { inicio } from '../data/home';
+import { personas } from '../lib/ld';
+
+const c = inicio.cierre;
+---
+
+<Base title={seoNosotros.title} description={seoNosotros.description} ld={personas(Astro.site!)}>
+  <Header cta="diagnostico" />
+  <main id="contenido">
+    <PaginaHero etiqueta={nosotros.hero.etiqueta} titulo={nosotros.hero.titulo} bajada={nosotros.hero.bajada} />
+    <Equipo />
+    <Testimonios />
+    <CtaFinal titulo={c.titulo} boton={c.botonWhatsapp} botonDiagnostico={c.botonDiagnostico} />
+  </main>
+  <Footer />
+  <WaFlotante />
+</Base>

@@ -1,0 +1,26 @@
+---
+// Inicio: el primer caso publicado, sobre el plano. Sin casos publicados, la sección no aparece.
+import { inicio } from '../../data/home';
+import { casosPublicados } from '../../data/casos';
+import Titulo from './Titulo.astro';
+import Caso from './Caso.astro';
+
+const caso = casosPublicados[0];
+---
+
+{caso && (
+  <section class="tono tono-plano" id="caso" aria-labelledby="caso-titulo">
+    <div class="container">
+      <Titulo id="caso-titulo" texto={inicio.caso.titulo} class="titulo caso-inicio__titulo entra" />
+      <Caso caso={caso} compacto>
+        <a href="/casos" class="link-acento">{inicio.caso.link}</a>
+      </Caso>
+    </div>
+  </section>
+)}
+
+<style>
+  :global(.caso-inicio__titulo) {
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+</style>

@@ -13,7 +13,7 @@ const descripciones: { proyecto: string; texto: string }[] = [
 
 export const ejemplosTexto = {
   etiqueta: 'Soluciones a medida',
-  titulo: 'Ejemplos de lo que podemos construir para tu negocio.',
+  titulo: 'Ejemplos de lo que podemos *construir*.',
   bajada: 'Cada uno resuelve un problema real de un rubro. El tuyo se diseña a partir del diagnóstico.',
   rotulo: 'Ejemplo',
   enDesarrollo: 'En desarrollo',

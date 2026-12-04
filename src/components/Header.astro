@@ -11,21 +11,16 @@ interface Props {
   solido?: boolean;
   // Botón principal: diagnóstico (inicio, /diagnostico y legales), WhatsApp de catálogo (/paginas-web) o Bianca (/redes).
   cta?: 'diagnostico' | 'paginas-web' | 'redes';
-  // "Preguntas" va a las preguntas de la página si tiene propias; si no, a las del inicio.
-  preguntas?: string;
 }
 
-const { solido = false, cta = 'diagnostico', preguntas = '/#preguntas' } = Astro.props;
+const { solido = false, cta = 'diagnostico' } = Astro.props;
 const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const links = [
-  { href: '/#metodo', label: 'Método' },
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/paginas-web', label: 'Páginas web' },
-  { href: '/redes', label: 'Redes' },
-  ...(casosPublicados.length > 0 ? [{ href: '/#casos', label: 'Casos' }] : []),
-  { href: '/#nosotros', label: 'Nosotros' },
-  { href: preguntas, label: 'Preguntas' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/como-trabajamos', label: 'Cómo trabajamos' },
+  ...(casosPublicados.length > 0 ? [{ href: '/casos', label: 'Casos' }] : []),
+  { href: '/nosotros', label: 'Nosotros' },
 ];
 const actual = (href: string) => (href === ruta ? 'page' : undefined);
 ---
@@ -139,7 +134,7 @@ const actual = (href: string) => (href === ruta ? 'page' : undefined);
   .header__logo {
     text-decoration: none;
     border-radius: var(--radius);
-    --logo-accent: #8b9bff;
+    --logo-accent: var(--acento);
   }
 
   .header.is-solid .header__logo,
@@ -212,7 +207,7 @@ const actual = (href: string) => (href === ruta ? 'page' : undefined);
   }
 
   :global(.btn--header:hover) {
-    background: #c4f0ff;
+    background: #e8edf5;
   }
 
   .header.is-solid :global(.btn--header),
@@ -221,7 +216,8 @@ const actual = (href: string) => (href === ruta ? 'page' : undefined);
     color: var(--btn-fg);
   }
 
-  .header.is-solid :global(.btn--header:hover) {
+  .header.is-solid :global(.btn--header:hover),
+  .header.is-open :global(.btn--header:hover) {
     background: var(--btn-bg-hover);
   }
 
@@ -308,7 +304,7 @@ const actual = (href: string) => (href === ruta ? 'page' : undefined);
     }
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: 960px) {
     .header__nav {
       display: block;
     }
@@ -327,17 +323,29 @@ const actual = (href: string) => (href === ruta ? 'page' : undefined);
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const hero = document.querySelector('[data-hero]');
 
-  // El header es transparente sobre el hero y sólido sobre el resto.
-  if (hero && 'IntersectionObserver' in window) {
-    const headerH = () => header.offsetHeight;
-    new IntersectionObserver(([e]) => {
-      header.classList.toggle('is-solid', !e.isIntersecting);
-      document.body.classList.toggle('past-hero', !e.isIntersecting);
-    }, {
-      rootMargin: `-${headerH()}px 0px 0px 0px`,
-    }).observe(hero);
+  // Transparente solo arriba de todo, sobre el hero: apenas empieza el scroll toma fondo sólido,
+  // así nunca queda texto encima del título.
+  if (hero) {
+    let pendiente = false;
+    const revisar = () => {
+      pendiente = false;
+      header.classList.toggle('is-solid', scrollY > 8);
+    };
+    revisar();
+    addEventListener('scroll', () => {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(revisar);
+      }
+    }, { passive: true });
   } else {
     header.classList.add('is-solid');
+  }
+
+  // El botón flotante de WhatsApp aparece después del hero.
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => document.body.classList.toggle('past-hero', !e.isIntersecting)).observe(hero);
+  } else {
     document.body.classList.add('past-hero');
   }
 
@@ -362,7 +370,7 @@ const actual = (href: string) => (href === ruta ? 'page' : undefined);
       toggle.focus();
     }
   });
-  matchMedia('(min-width: 1200px)').addEventListener('change', (e) => e.matches && setMenu(false));
+  matchMedia('(min-width: 960px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
   // Tema claro / oscuro
   const themeBtn = header.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;

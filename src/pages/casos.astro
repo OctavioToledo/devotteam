@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import PaginaHero from '../components/PaginaHero.astro';
+import Caso from '../components/v2/Caso.astro';
+import Ejemplos from '../components/Ejemplos.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Footer from '../components/Footer.astro';
+import WaFlotante from '../components/WaFlotante.astro';
+import { seoCasos } from '../config/site';
+import { casosTexto, casosPublicados } from '../data/casos';
+import { inicio } from '../data/home';
+
+const c = inicio.cierre;
+---
+
+<Base title={seoCasos.title} description={seoCasos.description}>
+  <Header cta="diagnostico" />
+  <main id="contenido">
+    <PaginaHero etiqueta={casosTexto.etiqueta} titulo={casosTexto.titulo} bajada={casosTexto.bajada} />
+    {casosPublicados.length > 0 && (
+      <section class="tono tono-papel" id="casos" aria-label={casosTexto.etiqueta}>
+        <div class="container casos">
+          {casosPublicados.map((caso) => <Caso caso={caso} nivel="h2" />)}
+        </div>
+      </section>
+    )}
+    <Ejemplos />
+    <CtaFinal titulo={c.titulo} boton={c.botonWhatsapp} botonDiagnostico={c.botonDiagnostico} />
+  </main>
+  <Footer />
+  <WaFlotante />
+</Base>
+
+<style>
+  .casos {
+    display: grid;
+    gap: clamp(72px, 10vw, 128px);
+  }
+</style>

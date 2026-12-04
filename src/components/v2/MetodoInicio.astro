@@ -1,0 +1,47 @@
+---
+// Inicio: el método como plano. Es la única vez que aparece en la home; el detalle está en /como-trabajamos.
+import { inicio } from '../../data/home';
+import { metodo } from '../../data/metodo';
+import Titulo from './Titulo.astro';
+import PlanoMetodo from './PlanoMetodo.astro';
+
+const m = inicio.metodo;
+---
+
+<section class="tono tono-papel metodo" id="cinco-preguntas" aria-labelledby="metodo-titulo">
+  <div class="container">
+    <div class="metodo__head">
+      <Titulo id="metodo-titulo" texto={m.titulo} class="titulo entra" />
+      <p class="lectura entra">{metodo.cierre}</p>
+    </div>
+    <div class="metodo__plano">
+      <PlanoMetodo />
+    </div>
+    <a href="/como-trabajamos" class="link-acento metodo__link">{m.link}</a>
+  </div>
+</section>
+
+<style>
+  .metodo__head {
+    display: grid;
+    gap: 16px;
+    margin-bottom: clamp(32px, 5vw, 56px);
+  }
+
+  .metodo__plano {
+    max-width: 1120px;
+  }
+
+  .metodo__link {
+    margin-top: 24px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 900px) {
+    .metodo__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      column-gap: 56px;
+    }
+  }
+</style>

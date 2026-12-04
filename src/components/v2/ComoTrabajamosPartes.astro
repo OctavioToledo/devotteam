@@ -1,0 +1,148 @@
+---
+// /como-trabajamos: el problema, los tres pilares y los cuatro pasos.
+import { comoTrabajamos as ct } from '../../data/como-trabajamos';
+import Titulo from './Titulo.astro';
+
+interface Props {
+  parte: 'problema' | 'pilares' | 'pasos';
+}
+
+const { parte } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+{parte === 'problema' && (
+  <section class="tono tono-papel" id="problema" aria-labelledby="problema-titulo">
+    <div class="container parte__grid">
+      <Titulo id="problema-titulo" texto={ct.problema.titulo} class="titulo entra" />
+      <p class="lectura problema__texto entra">{ct.problema.texto}</p>
+    </div>
+  </section>
+)}
+
+{parte === 'pilares' && (
+  <section class="tono tono-papel" id="pilares" aria-labelledby="pilares-titulo">
+    <div class="container">
+      <Titulo id="pilares-titulo" texto={ct.pilares.titulo} class="titulo entra" />
+      <ul class="pilares">
+        {ct.pilares.items.map((p) => (
+          <li class="pilar entra">
+            <span class="pilar__marca" aria-hidden="true">+</span>
+            <h3 class="pilar__titulo">{p.titulo}</h3>
+            <p class="pilar__texto">{p.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+{parte === 'pasos' && (
+  <section class="tono tono-plano" id="pasos" aria-labelledby="pasos-titulo">
+    <div class="container">
+      <Titulo id="pasos-titulo" texto={ct.pasos.titulo} class="titulo entra" />
+      <ol class="pasos">
+        {ct.pasos.items.map((p, i) => (
+          <li class="paso entra">
+            <span class="paso__num" aria-hidden="true">{pad(i + 1)}</span>
+            <h3 class="paso__titulo">{p.titulo}</h3>
+            <p class="paso__texto">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="pasos__cierre">{ct.pasos.cierre}</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .parte__grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .problema__texto {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  }
+
+  .pilares,
+  .pasos {
+    display: grid;
+    gap: 32px;
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+
+  .pilar {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .pilar__marca {
+    position: absolute;
+    top: -11px;
+    left: -5px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--acento-linea);
+  }
+
+  .pilar__titulo,
+  .paso__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .pilar__texto,
+  .paso__texto {
+    max-width: 32ch;
+    font-size: 1.125rem;
+    color: var(--suave);
+  }
+
+  .paso {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 2px solid var(--acento-linea);
+  }
+
+  .paso__num {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--acento);
+  }
+
+  .pasos__cierre {
+    margin-top: 40px;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    font-style: italic;
+    color: var(--acento);
+  }
+
+  @media (min-width: 900px) {
+    .parte__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    .pilares {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .pasos {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+  }
+</style>

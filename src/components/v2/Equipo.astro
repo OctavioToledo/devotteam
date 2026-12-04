@@ -1,0 +1,180 @@
+---
+// /nosotros: la foto del equipo sobre una hoja de plano, quién es quién, aliados y video (si los hay).
+import { Picture } from 'astro:assets';
+import { equipo, fotoEquipo, videoPresentacion, nosotros } from '../../data/equipo';
+import { profesionalesConfirmados } from '../../data/profesionales';
+import Hoja from './Hoja.astro';
+import Titulo from './Titulo.astro';
+---
+
+<section class="tono tono-papel equipo" id="equipo" aria-labelledby="equipo-titulo">
+  <div class="container equipo__grid">
+    {fotoEquipo.src && (
+      <figure class="equipo__foto">
+        <Hoja capa={14} rotulo={fotoEquipo.pie}>
+          <Picture
+            src={fotoEquipo.src}
+            formats={['avif', 'webp']}
+            widths={[400, 640, 900]}
+            sizes="(min-width: 900px) 40vw, 92vw"
+            alt={fotoEquipo.alt}
+            loading="eager"
+          />
+        </Hoja>
+      </figure>
+    )}
+
+    <div class="equipo__texto">
+      <Titulo id="equipo-titulo" texto={nosotros.equipoTitulo} class="titulo" />
+      <ul class="personas">
+        {equipo.map((p) => (
+          <li class="persona">
+            <h3 class="persona__nombre">{p.nombre}</h3>
+            <p class="persona__area">{p.area}</p>
+            <p class="persona__bio">{p.bio}</p>
+            {p.link && (
+              <a href={p.link.url} target="_blank" rel="noopener" class="link-acento persona__link">
+                {p.link.texto}
+                <span class="sr-only">de {p.nombre} (se abre en una pestaña nueva)</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  {profesionalesConfirmados.length > 0 && (
+    <div class="container aliados" aria-labelledby="aliados-titulo">
+      <h2 id="aliados-titulo" class="aliados__titulo">{nosotros.aliadosTitulo}</h2>
+      <p class="lectura">{nosotros.aliadosTexto}</p>
+      <ul class="aliados__lista">
+        {profesionalesConfirmados.map((p) => (
+          <li class="aliado">
+            <p class="aliado__nombre">{p.nombre}</p>
+            <p class="aliado__rol">{p.rol}</p>
+            <p>{p.especialidad}</p>
+            {p.matricula && <p class="aliado__rol">Matrícula {p.matricula}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {videoPresentacion && (
+    <div class="container video">
+      <iframe src={videoPresentacion.url} title={videoPresentacion.titulo} loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen />
+    </div>
+  )}
+</section>
+
+<style>
+  .equipo__grid {
+    display: grid;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .equipo__foto {
+    margin: 0;
+    max-width: 480px;
+  }
+
+  .equipo__foto :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .equipo__texto {
+    display: grid;
+    gap: 32px;
+  }
+
+  .personas {
+    display: grid;
+    gap: 32px;
+  }
+
+  .persona {
+    display: grid;
+    gap: 6px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .persona__nombre {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.02;
+  }
+
+  .persona__area {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-style: italic;
+    color: var(--acento-texto);
+  }
+
+  .persona__bio {
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    color: var(--suave);
+  }
+
+  .persona__link {
+    justify-self: start;
+    font-weight: 600;
+  }
+
+  .aliados {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(56px, 8vw, 96px);
+  }
+
+  .aliados__titulo {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
+    font-weight: 600;
+  }
+
+  .aliados__lista {
+    display: grid;
+    gap: 24px;
+  }
+
+  .aliado__nombre {
+    font-weight: 600;
+  }
+
+  .aliado__rol {
+    color: var(--suave);
+  }
+
+  .video {
+    margin-top: 56px;
+  }
+
+  .video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+
+  @media (min-width: 900px) {
+    .equipo__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 80px;
+    }
+
+    .personas {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .aliados__lista {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

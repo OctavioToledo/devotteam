@@ -3,18 +3,17 @@ import { planes } from '../data/paginas-web';
 import { mensajes } from '../config/site';
 import Icon from './Icon.astro';
 import WaLink from './WaLink.astro';
+import Titulo from './v2/Titulo.astro';
 ---
 
-<section class="section section--alt" id="planes" aria-labelledby="planes-titulo">
+<section class="tono tono-papel" id="planes" aria-labelledby="planes-titulo">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow reveal">{planes.etiqueta}</p>
-      <h2 id="planes-titulo" class="display reveal">{planes.titulo}</h2>
-    </div>
+    <Titulo id="planes-titulo" texto={planes.titulo} class="titulo planes__titulo entra" />
 
-    <ul class="planes">
+    <p class="planes__ayuda" aria-hidden="true">Deslizá para ver los {planes.items.length} planes →</p>
+    <ul class="planes planes--carrusel" tabindex="0" aria-label={`Planes: ${planes.items.length}`}>
       {planes.items.map((p) => (
-        <li class:list={['plan', 'reveal', p.destacado && 'plan--destacado']}>
+        <li class:list={['plan', p.destacado && 'plan--destacado']}>
           {p.destacado && <span class="mono plan__badge">Recomendado para empezar</span>}
           <h3 class="plan__name">{p.nombre}</h3>
           <p class="plan__resumen">{p.resumen}</p>
@@ -40,3 +39,42 @@ import WaLink from './WaLink.astro';
   </div>
 </section>
 
+
+<style>
+  :global(.planes__titulo) {
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .planes__ayuda {
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    color: var(--suave);
+  }
+
+  /* Celular: carrusel de a un plan (se asoma el siguiente). Escritorio: las tres columnas de siempre. */
+  @media (max-width: 899px) {
+    .planes--carrusel {
+      grid-auto-flow: column;
+      grid-auto-columns: 86%;
+      grid-template-columns: none;
+      gap: 14px;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 4px var(--gutter) 16px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+    }
+
+    .planes--carrusel > :global(li) {
+      position: relative;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .planes__ayuda {
+      display: none;
+    }
+  }
+</style>

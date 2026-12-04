@@ -1,0 +1,16 @@
+---
+// Título con una palabra destacada. En el dato se marca con asteriscos: 'Cinco preguntas. *Un plan.*'
+// La parte marcada se ve en cursiva y con el color de acento.
+import { tramos } from '../../lib/titulo';
+
+interface Props {
+  texto: string;
+  as?: 'h1' | 'h2' | 'h3';
+  id?: string;
+  class?: string;
+}
+
+const { texto, as: Tag = 'h2', id, class: className = 'titulo' } = Astro.props;
+---
+
+<Tag id={id} class={className}>{tramos(texto).map((p) => (p.em ? <em>{p.t}</em> : p.t))}</Tag>
