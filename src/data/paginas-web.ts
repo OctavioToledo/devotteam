@@ -49,7 +49,7 @@ export const modelos = {
   etiqueta: 'Modelos para tu rubro',
   titulo: 'Elegís un modelo probado y lo hacemos tuyo.',
   bajada:
-    'Elegís un modelo ya probado y lo adaptamos a tu marca: tus colores, tu logo, tus textos y tus productos. Así ves cómo va a funcionar antes de decidir.',
+    'Lo adaptamos a tu marca: tus colores, tu logo, tus textos y tus productos. Así ves cómo va a funcionar antes de decidir.',
   rubros: ['Indumentaria', 'Cosmética', 'Deco', 'Regalería', 'Artesanías', 'Viveros', 'Gastronomía', 'Bebidas'],
   rubrosFrase: 'Cualquier modelo se adapta a tu rubro.',
   destacado: 'Probá el pedido desde tu celular: armá uno y mirá cómo llega a WhatsApp.',
